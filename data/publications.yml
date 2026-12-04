@@ -14,69 +14,84 @@
   authors: "Erices, J. I., González, E., Salgado, M., Barahona-Ponce, C., Freire, M., Sepúlveda-Hermosilla, G., … Marcelain, K."
   venue: "Frontiers in Oncology, 15, 1658528"
   year: 2025
+  url: "https://doi.org/10.3389/fonc.2025.1658528"
 - title: "Developing and Validating an Automatic Support System for Tumor Coding in Pathology Reports in Spanish"
   authors: "Villena, F., <strong>Báez, P.</strong>, Peñafiel, S., Rojas, M., Paredes, I., Dunstan, J."
   venue: "JCO Clinical Cancer Informatics, 9, e2400124"
   year: 2025
+  url: "https://doi.org/10.1200/cci.24.00124"
   selected: true
 - title: "Entity normalization in a Spanish medical corpus using a UMLS-based lexicon: findings and limitations"
   authors: "<strong>Báez, P.</strong>, Campillos-Llanos, L., Núñez, F., Dunstan, J."
   venue: "Language Resources and Evaluation, 1–29"
   year: 2024
+  url: "https://doi.org/10.1007/s10579-024-09755-7"
   selected: true
 - title: "Response to Kempf et al on Methodological and Practical Aspects of a Distant Metastasis Detection Model"
   authors: "Ahumada, R., Dunstan, J., Paredes, I., <strong>Báez, P.</strong>"
   venue: "JCO Clinical Cancer Informatics (letter)"
   year: 2024
+  url: "https://doi.org/10.1200/cci-24-00154"
 - title: "Automatic Detection of Distant Metastasis Mentions in Radiology Reports in Spanish"
   authors: "Ahumada, R., Dunstan, J., Rojas, M., Peñafiel, S., Paredes, I., <strong>Báez, P.</strong>"
   venue: "JCO Clinical Cancer Informatics, 8, e2300130"
   year: 2024
+  url: "https://doi.org/10.1200/cci.23.00130"
 - title: "E-Learning Module for Cytopathology Education Based on Virtual Microscopy"
   authors: "Cubillos, P., Diaz, E., <strong>Báez, P.</strong>, Gutiérrez, L., Molina, C., Härtel, S."
   venue: "Journal of the American Society of Cytopathology, 13(1), 42–52"
   year: 2024
+  url: "https://doi.org/10.1016/j.jasc.2023.10.002"
 - title: "Amerindian Ancestry Proportion as a Risk Factor for Inflammatory Bowel Diseases: Results from a Latin American Andean Cohort"
   authors: "Pérez-Jeldres, T., Magne, F., Ascui, G., … <strong>Báez, P.</strong>, … Bustamante, M. L."
   venue: "Frontiers in Medicine, 10, 1258395"
   year: 2023
+  url: "https://doi.org/10.3389/fmed.2023.1258395"
 - title: "Genotype Prevalence of Lactose Deficiency, Vitamin D Deficiency, and the Vitamin D Receptor in a Chilean Inflammatory Bowel Disease Cohort: Insights from an Observational Study"
   authors: "Pérez-Jeldres, T., Bustamante, M. L., Segovia-Melero, R., … <strong>Báez, P.</strong>, … Álvarez-Lobos, M."
   venue: "International Journal of Molecular Sciences, 24(19), 14866"
   year: 2023
+  url: "https://doi.org/10.3390/ijms241914866"
 - title: "Genome sequencing reveals molecular subgroups in oral epithelial dysplasia"
   authors: "Márquez, A., Mujica, I., Jordan, N., <strong>Báez, P.</strong>, Tarquinio, S., Nunes, J., Adorno, D., Martínez, B., Morales-Pison, S., Fernandez-Ramires, R."
   venue: "Brazilian Oral Research, 37, e063"
   year: 2023
+  url: "https://doi.org/10.1590/1807-3107bor-2023.vol37.0063"
 - title: "Procesamiento de lenguaje natural para texto clínico en español: el caso de las listas de espera en Chile"
   authors: "<strong>Báez, P.</strong>, Arancibia, A. P., Chaparro, M. I., Bucarey, T., Núñez, F., Dunstan, J."
   venue: "Revista Médica Clínica Las Condes, 33(6), 576–582"
   year: 2022
-  url: "https://www.sciencedirect.com/science/article/pii/S0716864022001201"
+  url: "https://doi.org/10.1016/j.rmclc.2022.10.002"
 - title: "Ethnicity influences phenotype and clinical outcomes: Comparing a South American with a North American inflammatory bowel disease cohort"
   authors: "Pérez-Jeldres, T., Pizarro, B., Ascui, G., … <strong>Báez, P.</strong>, … Tobar, F."
   venue: "Medicine, 101(36), e30216"
   year: 2022
+  url: "https://doi.org/10.1097/md.0000000000030216"
 - title: "Cáncer de vesícula en colecistectomías de la región de Tarapacá. Análisis según pertenencia étnica"
   authors: "Fonseca, M., García, J., Csendes, A., Calcagno, S., Ibaceta, D., <strong>Báez, P.</strong>, Marcelain, K."
   venue: "Revista Médica de Chile, 150(9), 1131–1137"
   year: 2022
+  url: "https://doi.org/10.4067/s0034-98872022000901131"
 - title: "Automatic Extraction of Nested Entities in Clinical Referrals in Spanish"
   authors: "<strong>Báez, P.</strong>, Bravo-Marquez, F., Dunstan, J., Rojas, M., Villena, F."
   venue: "ACM Transactions on Computing for Healthcare, 3(3), 1–22"
   year: 2022
+  url: "https://doi.org/10.1145/3498324"
 - title: "Construcción de recursos de texto para la identificación automática de información clínica en narrativas no estructuradas"
   authors: "<strong>Báez, P.</strong>, Villena, F., Zúñiga, K., Jones, N., Fernández, G., Durán, M., Dunstan, J."
   venue: "Revista Médica de Chile, 149(7), 1014–1022"
   year: 2021
+  url: "https://doi.org/10.4067/s0034-98872021000701014"
 - title: "Prevalencia de colecistolitiasis y cáncer de vesícula en una población rural Aymara de Chile"
   authors: "Fonseca, M., <strong>Báez, P.</strong>, Csendes, A., Calcagno, S., Marcelain, K., Vargas, P., García, J., Barlaro, T."
   venue: "Revista Médica de Chile, 148(10)"
   year: 2020
+  url: "https://doi.org/10.4067/s0034-98872020001001398"
 - title: "The Chilean Waiting List Corpus: a new resource for Clinical Named Entity Recognition"
   authors: "<strong>Báez, P.</strong>, Villena, F., Rojas, M., Durán, M., Dunstan, J."
   venue: "Proceedings of the 3rd Clinical Natural Language Processing Workshop, EMNLP, 291–300"
   year: 2020
+  url: "https://doi.org/10.18653/v1/2020.clinicalnlp-1.32"
   award_en: "Best Paper"
   award_es: "Mejor artículo"
   selected: true
@@ -84,18 +99,22 @@
   authors: "Boekstegers, F., Marcelain, K., Barahona, C., <strong>Báez, P.</strong>, Müller, B., et al."
   venue: "Cancer Epidemiology, 65, 101643"
   year: 2020
+  url: "https://doi.org/10.1016/j.canep.2019.101643"
 - title: "TRPM4 regulates Akt/GSK3-β activity and enhances β-catenin signaling and cell proliferation in prostate cancer cells"
   authors: "Sagredo, A. I., Sagredo, E. A., Cappelli, C., <strong>Báez, P.</strong>, Rodrigo, A. M., et al."
   venue: "Molecular Oncology, 12(2), 151–165"
   year: 2018
+  url: "https://doi.org/10.1002/1878-0261.12100"
 - title: "Subtypes of Native American ancestry and leading causes of death: Mapuche ancestry-specific associations with gallbladder cancer risk in Chile"
   authors: "Lorenzo Bermejo, J., Boekstegers, F., González Silos, R., Marcelain, K., <strong>Báez, P.</strong>, et al."
   venue: "PLoS Genetics, 13(5), e1006756"
   year: 2017
+  url: "https://doi.org/10.1371/journal.pgen.1006756"
 - title: "Mast Cell Infiltration and Kit and Protease Expression During Progression of a Transgenic Prostate Cancer Murine Model (TRAMP)"
   authors: "González, C., Armisén, R., Stutzin, A., <strong>Báez, P.</strong>, Landerer, E., Paredes, R., Contreras, I., Muñoz, C."
   venue: "Journal of Comparative Pathology, 150(1), 88"
   year: 2014
+  url: "https://doi.org/10.1016/j.jcpa.2013.11.051"
 - title: "Actualización en cáncer de próstata: generalidades y diagnóstico"
   authors: "<strong>Báez, P.</strong>, Armisén Yañez, R."
   venue: "Medicina & Laboratorio, 18, 7–8"
@@ -104,3 +123,4 @@
   authors: "<strong>Báez, P.</strong>, Zapata Tamayo, M., Ramírez Pérez, A., Rúa Giraldo, A., Jiménez Quiceno, J."
   venue: "Iatreia, 23(1), 5–9"
   year: 2010
+  url: "https://doi.org/10.17533/udea.iatreia.8438"

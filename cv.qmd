@@ -45,7 +45,7 @@ listing:
 ---
 
 ::: {.cv-contact}
-[Santiago, Chile]{} · [pablo.baez@uss.cl](mailto:pablo.baez@uss.cl) · [github.com/pablofbaez](https://github.com/pablofbaez) · [pablofbaez.github.io](https://pablofbaez.github.io) · Scopus ID 57200112523
+[Santiago, Chile]{} · [pablo.baez@uss.cl](mailto:pablo.baez@uss.cl) · [github.com/pablofbaez](https://github.com/pablofbaez) · [pablofbaez.github.io](https://pablofbaez.github.io) · ORCID [0000-0003-2588-7747](https://orcid.org/0000-0003-2588-7747) · Scopus [57200112523](https://www.scopus.com/authid/detail.uri?authorId=57200112523)
 :::
 
 ::: {.cv-download}

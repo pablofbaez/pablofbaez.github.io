@@ -5,6 +5,7 @@
     <% if (item.url) { %><a class="pub-title" href="<%= item.url %>"><%= item.title %></a><% } else { %><span class="pub-title"><%= item.title %></span><% } %>
     <span class="pub-authors"><%= item.authors %></span>
     <span class="pub-venue"><%= item.venue %>, <%= item.year %></span>
+    <% if (item.url && item.url.includes("doi.org/")) { %><a class="pub-doi" href="<%= item.url %>">doi:<%= item.url.split("doi.org/")[1] %></a><% } %>
     <% if (item.award_en) { %><span class="pub-award only-en"><%= item.award_en %></span><span class="pub-award only-es"><%= item.award_es %></span><% } %>
   </li>
 <% } %>
