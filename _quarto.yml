@@ -1,0 +1,32 @@
+project:
+  type: website
+  output-dir: _site
+
+profile:
+  default: en
+
+website:
+  title: "Pablo Báez"
+  site-url: https://pablofbaez.github.io
+  favicon: assets/img/favicon.ico
+  page-navigation: false
+  search: false
+  page-footer:
+    left: "© 2026 Pablo Báez Benavides"
+    right:
+      - icon: github
+        href: https://github.com/pablofbaez
+        aria-label: GitHub
+      - icon: envelope
+        href: mailto:pablo.baez@uss.cl
+        aria-label: Email
+
+format:
+  html:
+    theme:
+      light: [cosmo, assets/theme.scss]
+      dark: [cosmo, assets/theme.scss, assets/theme-dark.scss]
+    respect-user-color-scheme: true
+    toc: false
+    smooth-scroll: true
+    link-external-newwindow: true

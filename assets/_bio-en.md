@@ -1,0 +1,3 @@
+I am an Assistant Professor at [Universidad San Sebastián](https://www.uss.cl/) in Santiago, Chile, and hold a PhD in Biomedical Sciences from the University of Chile. My research focuses on **natural language processing for clinical text in Spanish**: building annotated corpora, terminology resources and models that turn free-text records — waiting-list referrals, pathology and radiology reports — into structured information.
+
+More recently I study how **generative AI and large language models** can support teaching, assessment and feedback in health-professions education. I teach digital health, data science and bioinformatics at undergraduate and graduate level.

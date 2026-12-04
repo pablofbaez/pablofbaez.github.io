@@ -1,0 +1,56 @@
+---
+title: "Research"
+listing:
+  - id: positions
+    contents: data/positions.yml
+    template: assets/entries.ejs
+    sort: false
+  - id: projects
+    contents: data/projects.yml
+    template: assets/entries.ejs
+    sort: false
+  - id: talks
+    contents: data/talks.yml
+    template: assets/entries.ejs
+    sort: false
+  - id: awards
+    contents: data/awards.yml
+    template: assets/entries.ejs
+    sort: false
+---
+
+## Clinical natural language processing
+
+Most clinical information in Chilean hospitals lives in free text. My work builds the resources and models needed to extract it automatically in Spanish:
+
+- **The Chilean Waiting List Corpus** — an annotated corpus of public-health referrals and models for nested named entity recognition. *Best Paper* at the Clinical NLP Workshop, EMNLP 2020.
+- **Entity normalization** — linking clinical mentions to UMLS concepts through a Spanish lexicon.
+- **Tumor coding in pathology reports** and **metastasis detection in radiology reports** — technology-transfer projects with Fundación Arturo López Pérez to support cancer registries and automatic staging.
+
+## AI in health-professions education
+
+I study how generative AI and large language models can support teaching and assessment: simulated role-play for digital-health competencies, agreement between LLMs and instructors when grading narrative clinical records, and NLP analysis of student portfolios.
+
+## Health data science
+
+I collaborate on studies in oral health, gallbladder cancer genomics and inflammatory bowel disease, and in the CYTED network REBECCA-IA on AI for individualized cancer treatment. My PhD focused on genetic risk markers of gallbladder cancer in Chile.
+
+## Positions
+
+::: {#positions}
+:::
+
+## Projects
+
+::: {#projects}
+:::
+
+## Talks and outreach
+
+::: {#talks}
+:::
+
+## Awards
+
+::: {#awards}
+:::

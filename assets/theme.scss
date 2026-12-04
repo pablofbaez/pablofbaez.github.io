@@ -1,0 +1,177 @@
+/*-- scss:defaults --*/
+@import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600&display=swap");
+
+$body-bg: #fbfaf7 !default;
+$body-color: #1f2328 !default;
+$primary: #0e6b73 !default;
+$link-color: $primary !default;
+$text-muted: #5b6470 !default;
+$border-color: #e4e1d9 !default;
+
+$font-family-sans-serif: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif !default;
+$headings-font-family: "Source Serif 4", Georgia, serif !default;
+$headings-font-weight: 600 !default;
+$font-size-root: 17px !default;
+$line-height-base: 1.65 !default;
+
+$navbar-bg: $body-bg !default;
+$navbar-fg: $body-color !default;
+$navbar-hl: $primary !default;
+$footer-bg: $body-bg !default;
+$footer-fg: $text-muted !default;
+
+/*-- scss:rules --*/
+:root {
+  --pb-muted: #{$text-muted};
+  --pb-rule: #{$border-color};
+  --pb-accent: #{$primary};
+}
+
+#quarto-header .navbar {
+  border-bottom: 1px solid var(--pb-rule);
+  box-shadow: none;
+}
+.navbar-title {
+  font-family: $headings-font-family;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.navbar .nav-link {
+  font-size: 0.95rem;
+}
+
+#quarto-content main {
+  max-width: 820px;
+}
+
+h1, h2, h3 { letter-spacing: -0.005em; }
+h2 {
+  margin-top: 2.5rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--pb-rule);
+  font-size: 1.45rem;
+}
+
+a { text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+
+// Home hero
+.hero {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 2rem;
+  align-items: center;
+  margin: 1.5rem 0 2rem;
+}
+.hero img.avatar {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--pb-rule);
+}
+.hero h1 {
+  font-size: 2.1rem;
+  margin: 0 0 0.25rem;
+}
+.hero .tagline {
+  font-size: 1.1rem;
+  color: var(--pb-muted);
+  margin: 0 0 0.9rem;
+}
+.hero .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hero .links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--pb-rule);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  text-decoration: none;
+  color: inherit;
+}
+.hero .links a:hover {
+  border-color: var(--pb-accent);
+  color: var(--pb-accent);
+}
+@media (max-width: 576px) {
+  .hero {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: 1rem;
+  }
+  .hero img.avatar { width: 140px; height: 140px; }
+  .hero .links { justify-content: center; }
+}
+
+// Two-column facts (interests / education)
+.facts ul { padding-left: 1.1rem; }
+.facts li { margin-bottom: 0.35rem; }
+.facts .detail { display: block; color: var(--pb-muted); font-size: 0.92rem; }
+
+// Publications
+.pub-list { list-style: none; padding: 0; margin: 0; }
+.pub-list .pub-year {
+  font-family: $headings-font-family;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--pb-muted);
+  margin: 1.75rem 0 0.5rem;
+}
+.pub-list .pub { margin: 0 0 1.1rem; }
+.pub .pub-title { font-weight: 600; }
+.pub .pub-authors { display: block; color: var(--pb-muted); font-size: 0.93rem; }
+.pub .pub-authors strong { color: $body-color; font-weight: 600; }
+.pub .pub-venue { display: block; font-style: italic; font-size: 0.93rem; }
+.pub .pub-award {
+  display: inline-block;
+  margin-top: 0.2rem;
+  padding: 0.05rem 0.55rem;
+  border-radius: 999px;
+  background: rgba($primary, 0.1);
+  color: var(--pb-accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+:lang(es) .only-en, :lang(en) .only-es { display: none; }
+
+// Timeline entries (data/*.yml rendered by assets/entries.ejs)
+.entry { margin-bottom: 1.1rem; }
+.entry .when { float: right; color: var(--pb-muted); font-size: 0.9rem; margin-left: 1rem; }
+.entry .role { color: var(--pb-muted); }
+.entry .where { display: block; color: var(--pb-muted); font-size: 0.93rem; }
+.entry .note { display: block; font-size: 0.93rem; }
+.entry::after { content: ""; display: block; clear: both; }
+.entry-group {
+  font-size: 1.05rem;
+  color: var(--pb-muted);
+  margin: 1.5rem 0 0.75rem;
+}
+
+// CV
+.cv .quarto-title h1.title { font-size: 2rem; }
+.cv-contact { color: var(--pb-muted); font-size: 0.95rem; }
+.cv-download { margin: 0.75rem 0 0; }
+
+@media print {
+  @page { size: A4; margin: 15mm 14mm; }
+  html { font-size: 10pt; }
+  body { background: #fff !important; color: #000 !important; }
+  #quarto-header, .nav-footer, .cv-download, #quarto-back-to-top { display: none !important; }
+  #quarto-content { padding-top: 0 !important; }
+  #quarto-content main { max-width: none; }
+  a { color: inherit !important; text-decoration: none !important; }
+  h2 { margin-top: 1.25rem; break-after: avoid; }
+  .entry, .pub, .entry-group { break-inside: avoid; }
+  .entry-group, .pub-list .pub-year { break-after: avoid; }
+}
+
+.nav-footer { border-top: 1px solid var(--pb-rule); font-size: 0.88rem; }

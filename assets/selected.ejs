@@ -1,0 +1,12 @@
+```{=html}
+<ol class="pub-list">
+<% for (const item of items) { %>
+  <li class="pub">
+    <% if (item.url) { %><a class="pub-title" href="<%= item.url %>"><%= item.title %></a><% } else { %><span class="pub-title"><%= item.title %></span><% } %>
+    <span class="pub-authors"><%= item.authors %></span>
+    <span class="pub-venue"><%= item.venue %>, <%= item.year %></span>
+    <% if (item.award_en) { %><span class="pub-award only-en"><%= item.award_en %></span><span class="pub-award only-es"><%= item.award_es %></span><% } %>
+  </li>
+<% } %>
+</ol>
+```

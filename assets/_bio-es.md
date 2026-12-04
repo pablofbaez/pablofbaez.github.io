@@ -1,0 +1,3 @@
+Soy Profesor Asistente de la [Universidad San Sebastián](https://www.uss.cl/) en Santiago, Chile, y Doctor en Ciencias Biomédicas de la Universidad de Chile. Mi investigación se centra en el **procesamiento de lenguaje natural para texto clínico en español**: construyo corpus anotados, recursos terminológicos y modelos que transforman registros en texto libre —interconsultas de lista de espera, informes de patología y de radiología— en información estructurada.
+
+Recientemente estudio cómo la **IA generativa y los grandes modelos de lenguaje** pueden apoyar la docencia, la evaluación y la retroalimentación en la formación de profesionales de la salud. Hago clases de salud digital, ciencia de datos y bioinformática en pregrado y postgrado.

@@ -1,0 +1,11 @@
+---
+title: "Publications"
+listing:
+  id: pubs
+  contents: data/publications.yml
+  template: assets/publications.ejs
+  sort: false
+---
+
+::: {#pubs}
+:::

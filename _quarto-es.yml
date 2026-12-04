@@ -1,0 +1,21 @@
+project:
+  render:
+    - "es/*.qmd"
+
+website:
+  navbar:
+    left:
+      - href: es/index.qmd
+        text: Inicio
+      - href: es/investigacion.qmd
+        text: Investigación
+      - href: es/publicaciones.qmd
+        text: Publicaciones
+      - href: es/docencia.qmd
+        text: Docencia
+      - href: es/cv.qmd
+        text: CV
+    right:
+      - href: /
+        text: EN
+        aria-label: View in English

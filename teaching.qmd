@@ -1,0 +1,33 @@
+---
+title: "Teaching"
+listing:
+  - id: teaching
+    contents: data/teaching.yml
+    template: assets/entries.ejs
+    sort: false
+  - id: supervision
+    contents: data/supervision.yml
+    template: assets/entries.ejs
+    sort: false
+  - id: innovation
+    contents: data/innovation.yml
+    template: assets/entries.ejs
+    sort: false
+---
+
+I enjoy teaching and sharing my experience in health data science.
+
+## Courses
+
+::: {#teaching}
+:::
+
+## Thesis supervision
+
+::: {#supervision}
+:::
+
+## Teaching innovation
+
+::: {#innovation}
+:::

@@ -1,0 +1,33 @@
+---
+title: "Docencia"
+listing:
+  - id: teaching
+    contents: ../data/teaching.yml
+    template: ../assets/entries.ejs
+    sort: false
+  - id: supervision
+    contents: ../data/supervision.yml
+    template: ../assets/entries.ejs
+    sort: false
+  - id: innovation
+    contents: ../data/innovation.yml
+    template: ../assets/entries.ejs
+    sort: false
+---
+
+Disfruto enseñar y compartir mi experiencia en ciencia de datos en salud.
+
+## Cursos
+
+::: {#teaching}
+:::
+
+## Dirección de tesis
+
+::: {#supervision}
+:::
+
+## Innovación docente
+
+::: {#innovation}
+:::

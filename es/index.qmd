@@ -1,0 +1,61 @@
+---
+pagetitle: "Pablo Báez Benavides"
+description: "Investigador en procesamiento de lenguaje natural clínico e informática médica."
+image: ../assets/img/avatar.png
+listing:
+  id: selected-pubs
+  contents: ../data/publications.yml
+  template: ../assets/selected.ejs
+  include:
+    selected: true
+  sort: false
+---
+
+::: {.hero}
+![](../assets/img/avatar.png){.avatar fig-alt="Retrato de Pablo Báez"}
+
+::: {}
+# Pablo Báez Benavides, PhD
+
+[PLN clínico · IA en salud · Universidad San Sebastián]{.tagline}
+
+```{=html}
+<ul class="links">
+  <li><a href="cv.html"><i class="bi bi-file-earmark-text"></i> CV</a></li>
+  <li><a href="https://github.com/pablofbaez"><i class="bi bi-github"></i> GitHub</a></li>
+  <li><a href="mailto:pablo.baez@uss.cl"><i class="bi bi-envelope"></i> Correo</a></li>
+</ul>
+```
+:::
+:::
+
+{{< include ../assets/_bio-es.md >}}
+
+:::: {.columns .facts}
+::: {.column width="50%"}
+## Intereses
+
+- Procesamiento de lenguaje natural clínico
+- Recursos lingüísticos y normalización de entidades en español
+- IA generativa en la formación en salud
+- Ciencia de datos en salud y epidemiología genética
+:::
+
+::: {.column width="50%"}
+## Formación
+
+- Doctor en Ciencias Biomédicas, 2019
+  [Universidad de Chile]{.detail}
+- Magíster en Ciencias Biológicas, mención Genética, 2013
+  [Universidad de Chile]{.detail}
+- Microbiólogo y Bioanalista, 2009
+  [Universidad de Antioquia]{.detail}
+:::
+::::
+
+## Publicaciones destacadas
+
+::: {#selected-pubs}
+:::
+
+[Todas las publicaciones →](publicaciones.qmd)

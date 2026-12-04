@@ -1,0 +1,56 @@
+---
+title: "Investigación"
+listing:
+  - id: positions
+    contents: ../data/positions.yml
+    template: ../assets/entries.ejs
+    sort: false
+  - id: projects
+    contents: ../data/projects.yml
+    template: ../assets/entries.ejs
+    sort: false
+  - id: talks
+    contents: ../data/talks.yml
+    template: ../assets/entries.ejs
+    sort: false
+  - id: awards
+    contents: ../data/awards.yml
+    template: ../assets/entries.ejs
+    sort: false
+---
+
+## Procesamiento de lenguaje natural clínico
+
+La mayor parte de la información clínica en los hospitales chilenos está en texto libre. Mi trabajo construye los recursos y modelos necesarios para extraerla automáticamente en español:
+
+- **Chilean Waiting List Corpus**: corpus anotado de interconsultas del sistema público de salud y modelos para el reconocimiento de entidades anidadas. *Mejor artículo* en el Clinical NLP Workshop, EMNLP 2020.
+- **Normalización de entidades**: vinculación de menciones clínicas a conceptos UMLS mediante un léxico en español.
+- **Codificación de tumores en informes de patología** y **detección de metástasis en informes de radiología**: proyectos de transferencia tecnológica con la Fundación Arturo López Pérez para apoyar los registros de cáncer y la etapificación automática.
+
+## IA en la formación de profesionales de la salud
+
+Estudio cómo la IA generativa y los grandes modelos de lenguaje pueden apoyar la docencia y la evaluación: juegos de rol simulados para competencias en salud digital, concordancia entre LLM y docentes al calificar registros narrativos clínicos, y análisis de portafolios estudiantiles con PLN.
+
+## Ciencia de datos en salud
+
+Colaboro en estudios de salud oral, genómica del cáncer de vesícula y enfermedad inflamatoria intestinal, y en la red CYTED REBECCA-IA sobre IA para el tratamiento individualizado del cáncer. Mi doctorado se centró en marcadores genéticos de riesgo de cáncer de vesícula en Chile.
+
+## Cargos
+
+::: {#positions}
+:::
+
+## Proyectos
+
+::: {#projects}
+:::
+
+## Charlas y divulgación
+
+::: {#talks}
+:::
+
+## Premios
+
+::: {#awards}
+:::

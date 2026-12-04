@@ -1,0 +1,61 @@
+---
+pagetitle: "Pablo Báez Benavides"
+description: "Researcher in clinical natural language processing and medical informatics."
+image: assets/img/avatar.png
+listing:
+  id: selected-pubs
+  contents: data/publications.yml
+  template: assets/selected.ejs
+  include:
+    selected: true
+  sort: false
+---
+
+::: {.hero}
+![](assets/img/avatar.png){.avatar fig-alt="Portrait of Pablo Báez"}
+
+::: {}
+# Pablo Báez Benavides, PhD
+
+[Clinical NLP · AI in health · Universidad San Sebastián]{.tagline}
+
+```{=html}
+<ul class="links">
+  <li><a href="cv.html"><i class="bi bi-file-earmark-text"></i> CV</a></li>
+  <li><a href="https://github.com/pablofbaez"><i class="bi bi-github"></i> GitHub</a></li>
+  <li><a href="mailto:pablo.baez@uss.cl"><i class="bi bi-envelope"></i> Email</a></li>
+</ul>
+```
+:::
+:::
+
+{{< include assets/_bio-en.md >}}
+
+:::: {.columns .facts}
+::: {.column width="50%"}
+## Interests
+
+- Clinical natural language processing
+- Language resources and entity normalization in Spanish
+- Generative AI in health-professions education
+- Health data science and genetic epidemiology
+:::
+
+::: {.column width="50%"}
+## Education
+
+- PhD in Biomedical Sciences, 2019
+  [University of Chile]{.detail}
+- MSc in Biological Sciences (Genetics), 2013
+  [University of Chile]{.detail}
+- BSc in Microbiology and Bioanalysis, 2009
+  [University of Antioquia]{.detail}
+:::
+::::
+
+## Selected publications
+
+::: {#selected-pubs}
+:::
+
+[All publications →](publications.qmd)

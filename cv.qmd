@@ -1,0 +1,106 @@
+---
+title: "Pablo Báez Benavides, PhD"
+pagetitle: "CV – Pablo Báez Benavides"
+body-classes: cv
+aliases:
+  - static/resume/index.html
+  - cv/index.html
+listing:
+  - id: education
+    contents: data/education.yml
+    template: assets/entries.ejs
+    sort: false
+  - id: positions
+    contents: data/positions.yml
+    template: assets/entries.ejs
+    sort: false
+  - id: projects
+    contents: data/projects.yml
+    template: assets/entries.ejs
+    sort: false
+  - id: publications
+    contents: data/publications.yml
+    template: assets/publications.ejs
+    sort: false
+  - id: teaching
+    contents: data/teaching.yml
+    template: assets/entries.ejs
+    sort: false
+  - id: supervision
+    contents: data/supervision.yml
+    template: assets/entries.ejs
+    sort: false
+  - id: innovation
+    contents: data/innovation.yml
+    template: assets/entries.ejs
+    sort: false
+  - id: talks
+    contents: data/talks.yml
+    template: assets/entries.ejs
+    sort: false
+  - id: awards
+    contents: data/awards.yml
+    template: assets/entries.ejs
+    sort: false
+---
+
+::: {.cv-contact}
+[Santiago, Chile]{} · [pablo.baez@uss.cl](mailto:pablo.baez@uss.cl) · [github.com/pablofbaez](https://github.com/pablofbaez) · [pablofbaez.github.io](https://pablofbaez.github.io) · Scopus ID 57200112523
+:::
+
+::: {.cv-download}
+[Download PDF](cv.pdf){.btn .btn-outline-primary .btn-sm}
+:::
+
+## Profile
+
+{{< include assets/_bio-en.md >}}
+
+## Education
+
+::: {#education}
+:::
+
+## Positions
+
+::: {#positions}
+:::
+
+## Research projects
+
+::: {#projects}
+:::
+
+## Publications
+
+::: {#publications}
+:::
+
+## Teaching
+
+::: {#teaching}
+:::
+
+## Thesis supervision
+
+::: {#supervision}
+:::
+
+## Teaching innovation
+
+::: {#innovation}
+:::
+
+## Talks and outreach
+
+::: {#talks}
+:::
+
+## Awards
+
+::: {#awards}
+:::
+
+## Technical skills
+
+R · Python · SQL · Git · Bash · Docker · LaTeX

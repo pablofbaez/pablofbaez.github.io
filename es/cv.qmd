@@ -1,0 +1,106 @@
+---
+title: "Pablo Báez Benavides, PhD"
+pagetitle: "CV – Pablo Báez Benavides"
+body-classes: cv
+aliases:
+  - ../static/resume/index_es.html
+  - ../cv/es.html
+listing:
+  - id: education
+    contents: ../data/education.yml
+    template: ../assets/entries.ejs
+    sort: false
+  - id: positions
+    contents: ../data/positions.yml
+    template: ../assets/entries.ejs
+    sort: false
+  - id: projects
+    contents: ../data/projects.yml
+    template: ../assets/entries.ejs
+    sort: false
+  - id: publications
+    contents: ../data/publications.yml
+    template: ../assets/publications.ejs
+    sort: false
+  - id: teaching
+    contents: ../data/teaching.yml
+    template: ../assets/entries.ejs
+    sort: false
+  - id: supervision
+    contents: ../data/supervision.yml
+    template: ../assets/entries.ejs
+    sort: false
+  - id: innovation
+    contents: ../data/innovation.yml
+    template: ../assets/entries.ejs
+    sort: false
+  - id: talks
+    contents: ../data/talks.yml
+    template: ../assets/entries.ejs
+    sort: false
+  - id: awards
+    contents: ../data/awards.yml
+    template: ../assets/entries.ejs
+    sort: false
+---
+
+::: {.cv-contact}
+[Santiago, Chile]{} · [pablo.baez@uss.cl](mailto:pablo.baez@uss.cl) · [github.com/pablofbaez](https://github.com/pablofbaez) · [pablofbaez.github.io](https://pablofbaez.github.io) · Scopus ID 57200112523
+:::
+
+::: {.cv-download}
+[Descargar PDF](cv.pdf){.btn .btn-outline-primary .btn-sm}
+:::
+
+## Perfil
+
+{{< include ../assets/_bio-es.md >}}
+
+## Formación
+
+::: {#education}
+:::
+
+## Cargos
+
+::: {#positions}
+:::
+
+## Proyectos de investigación
+
+::: {#projects}
+:::
+
+## Publicaciones
+
+::: {#publications}
+:::
+
+## Docencia
+
+::: {#teaching}
+:::
+
+## Dirección de tesis
+
+::: {#supervision}
+:::
+
+## Innovación docente
+
+::: {#innovation}
+:::
+
+## Charlas y divulgación
+
+::: {#talks}
+:::
+
+## Premios
+
+::: {#awards}
+:::
+
+## Habilidades técnicas
+
+R · Python · SQL · Git · Bash · Docker · LaTeX

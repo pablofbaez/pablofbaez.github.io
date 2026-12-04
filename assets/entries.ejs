@@ -1,0 +1,24 @@
+```{=html}
+<%
+// Shows a field in the page's language: `x_en` / `x_es` when present, otherwise `x`.
+const t = (item, k) => {
+  const en = item[k + "_en"], es = item[k + "_es"];
+  if (en === undefined && es === undefined) return item[k] ?? "";
+  return `<span class="only-en">${en ?? item[k] ?? ""}</span><span class="only-es">${es ?? item[k] ?? ""}</span>`;
+};
+let lastGroup = null;
+%>
+<div class="entry-list">
+<% for (const item of items) { const group = t(item, "group"); %>
+<% if (group && group !== lastGroup) { lastGroup = group; %>
+  <h3 class="entry-group"><%= group %></h3>
+<% } %>
+  <div class="entry">
+    <span class="when"><%= item.when %></span>
+    <strong><%= t(item, "title") %></strong><% if (t(item, "role")) { %> <span class="role">— <%= t(item, "role") %></span><% } %>
+    <% if (t(item, "where")) { %><span class="where"><%= t(item, "where") %></span><% } %>
+    <% if (t(item, "note")) { %><span class="note"><%= t(item, "note") %></span><% } %>
+  </div>
+<% } %>
+</div>
+```
