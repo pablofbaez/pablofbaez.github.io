@@ -8,7 +8,7 @@ profile:
 website:
   title: "Pablo Báez"
   site-url: https://pablofbaez.github.io
-  favicon: assets/img/favicon.ico
+  favicon: assets/img/favicon-pb.ico
   page-navigation: false
   search: false
   open-graph: true
