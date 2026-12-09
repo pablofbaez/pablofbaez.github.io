@@ -14,6 +14,8 @@ website:
         text: Home
       - href: research.qmd
         text: Research
+      - href: lab.qmd
+        text: Lab
       - href: publications.qmd
         text: Publications
       - href: teaching.qmd

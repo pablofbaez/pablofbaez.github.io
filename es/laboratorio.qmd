@@ -1,0 +1,47 @@
+---
+title: "{{< var lab >}}"
+listing:
+  - id: team
+    contents: ../data/team.yml
+    template: ../assets/team.ejs
+    sort: false
+  - id: lab-projects
+    contents: ../data/projects.yml
+    template: ../assets/entries.ejs
+    include:
+      lab: true
+    sort: false
+  - id: lab-activities
+    contents: ../data/talks.yml
+    template: ../assets/entries.ejs
+    include:
+      lab: true
+    sort: false
+---
+
+{{< var lab >}} es un grupo de investigación de la [Universidad San Sebastián](https://www.uss.cl/), dirigido por Pablo Báez, que estudia cómo las tecnologías del lenguaje y la inteligencia artificial pueden mejorar la **atención en salud y la formación de profesionales de la salud**. Reúne a estudiantes de postgrado y pregrado de ciencias de la salud e ingeniería informática.
+
+## Líneas de investigación
+
+- **Procesamiento de lenguaje clínico**: extracción y normalización de información desde texto clínico en español.
+- **IA generativa en la formación en salud**: modelos de lenguaje para casos simulados, evaluación, retroalimentación y literacidad en IA.
+- **Infraestructura de datos en salud**: captura de datos clínicos con REDCap y herramientas basadas en datos para la salud oral y poblacional.
+
+## Equipo
+
+::: {#team}
+:::
+
+## Proyectos
+
+::: {#lab-projects}
+:::
+
+## Actividades
+
+::: {#lab-activities}
+:::
+
+## Únete
+
+Buscamos estudiantes de magíster y pregrado interesados en tesis, prácticas o ayudantías de investigación en IA y salud. Escribe a [pablo.baez@uss.cl](mailto:pablo.baez@uss.cl) con una breve descripción de tus intereses.

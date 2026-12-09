@@ -159,6 +159,35 @@ a { text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
   margin: 1.5rem 0 0.75rem;
 }
 
+// Lab members (data/team.yml rendered by assets/team.ejs)
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem 1.5rem;
+  margin-bottom: 1rem;
+}
+.member { display: flex; gap: 0.85rem; align-items: flex-start; }
+.member-photo {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--pb-rule);
+}
+.member-initials {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba($primary, 0.1);
+  color: var(--pb-accent);
+  font-family: $headings-font-family;
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+.member-name { display: block; font-weight: 600; line-height: 1.3; }
+.member-role { display: block; color: var(--pb-muted); font-size: 0.9rem; line-height: 1.4; margin-top: 0.15rem; }
+
 // CV
 .cv .quarto-title h1.title { font-size: 2rem; }
 .cv-contact { color: var(--pb-muted); font-size: 0.95rem; }

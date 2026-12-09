@@ -1,0 +1,26 @@
+```{=html}
+<%
+// Same language helper as entries.ejs.
+const t = (item, k) => {
+  const en = item[k + "_en"], es = item[k + "_es"];
+  if (en === undefined && es === undefined) return item[k] ?? "";
+  return `<span class="only-en">${en ?? item[k] ?? ""}</span><span class="only-es">${es ?? item[k] ?? ""}</span>`;
+};
+const initials = (name) => name.replace(/,.*$/, "").split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join("");
+let lastGroup = null;
+%>
+<% for (const item of items) { const group = t(item, "group"); %>
+<% if (group !== lastGroup) { if (lastGroup !== null) { %></div><% } lastGroup = group; %>
+<h3 class="entry-group"><%= group %></h3>
+<div class="team-grid">
+<% } %>
+  <div class="member">
+    <% if (item.photo) { %><img class="member-photo" src="<%= item.photo.startsWith("/") ? item.photo : "/assets/img/team/" + item.photo %>" alt="<%= item.name %>"><% } else { %><span class="member-photo member-initials" aria-hidden="true"><%= initials(item.name) %></span><% } %>
+    <div>
+      <% if (item.url) { %><a class="member-name" href="<%= item.url %>"><%= item.name %></a><% } else { %><span class="member-name"><%= item.name %></span><% } %>
+      <span class="member-role"><%= t(item, "role") %></span>
+    </div>
+  </div>
+<% } %>
+<% if (lastGroup !== null) { %></div><% } %>
+```

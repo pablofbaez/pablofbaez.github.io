@@ -1,6 +1,6 @@
 ---
 title: "Pablo Báez Benavides, PhD"
-pagetitle: "CV – Pablo Báez Benavides"
+pagetitle: "CV"
 body-classes: cv
 aliases:
   - ../static/resume/index_es.html

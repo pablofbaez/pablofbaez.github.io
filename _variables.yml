@@ -1,0 +1,2 @@
+# Lab name used across the site via {{< var lab >}}. Change it here to rename it everywhere.
+lab: "PraxIA Lab"

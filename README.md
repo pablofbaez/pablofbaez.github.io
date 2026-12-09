@@ -7,6 +7,8 @@ Personal website and CV of Pablo Báez Benavides, built with [Quarto](https://qu
 - `data/` — all lists (publications, projects, teaching, talks, awards, positions, education). Edit these to update the site **and** the CV in both languages; see `data/README.md`.
 - `index.qmd`, `research.qmd`, `publications.qmd`, `teaching.qmd`, `cv.qmd` — English pages (served at `/`)
 - `es/` — Spanish pages (served at `/es/`)
+- `_variables.yml` — lab name, used on every page via `{{< var lab >}}`
+- `assets/img/team/` — lab member photos (see `data/team.yml`)
 - `assets/_bio-en.md`, `assets/_bio-es.md` — bio shared by the home page and the CV
 - `assets/` — theme (`theme.scss`, `theme-dark.scss`), listing templates, images
 

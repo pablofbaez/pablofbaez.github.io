@@ -1,5 +1,5 @@
 ---
-pagetitle: "Pablo Báez Benavides"
+pagetitle: "Pablo Báez"
 description: "Researcher in clinical natural language processing and medical informatics."
 image: assets/img/avatar.png
 listing:

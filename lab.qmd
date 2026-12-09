@@ -1,0 +1,47 @@
+---
+title: "{{< var lab >}}"
+listing:
+  - id: team
+    contents: data/team.yml
+    template: assets/team.ejs
+    sort: false
+  - id: lab-projects
+    contents: data/projects.yml
+    template: assets/entries.ejs
+    include:
+      lab: true
+    sort: false
+  - id: lab-activities
+    contents: data/talks.yml
+    template: assets/entries.ejs
+    include:
+      lab: true
+    sort: false
+---
+
+{{< var lab >}} is a research group at [Universidad San Sebastián](https://www.uss.cl/), led by Pablo Báez, that studies how language technologies and artificial intelligence can improve **health care and the education of health professionals**. We bring together graduate and undergraduate students from health sciences and computer engineering.
+
+## Research lines
+
+- **Clinical language processing** — extracting and normalizing information from clinical text in Spanish.
+- **Generative AI in health-professions education** — language models for simulated cases, assessment, feedback and AI literacy.
+- **Health data infrastructure** — clinical data capture with REDCap and data-driven tools for oral and population health.
+
+## Team
+
+::: {#team}
+:::
+
+## Projects
+
+::: {#lab-projects}
+:::
+
+## Activities
+
+::: {#lab-activities}
+:::
+
+## Join us
+
+We welcome master's and undergraduate students interested in thesis projects, internships or research assistantships on AI in health. Write to [pablo.baez@uss.cl](mailto:pablo.baez@uss.cl) with a short description of your interests.

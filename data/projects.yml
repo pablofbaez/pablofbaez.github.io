@@ -5,6 +5,7 @@
   role_es: "investigador responsable"
   where_en: "AI Projects Fund 2026, Universidad San Sebastián"
   where_es: "Fondo concursable para Proyectos de Inteligencia Artificial 2026, USS"
+  lab: true
 - when: "2026 – 2027"
   title_en: "Agreement between LLMs and instructors in grading attitudinal performance from clinical narrative records"
   title_es: "Concordancia entre LLM y la evaluación docente en la asignación de notas actitudinales a partir de registros narrativos de seguimiento clínico"
@@ -12,6 +13,7 @@
   role_es: "coinvestigador"
   where_en: "Teaching Innovation and Research Projects (FCPIIDU-2026-032), USS"
   where_es: "Proyectos de Innovación e Investigación en Docencia Universitaria (FCPIIDU-2026-032), USS"
+  lab: true
 - when: "2026 – 2027"
   title_en: "ORAL-PROFILE IA: intelligent preventive management based on oral-risk profiles"
   title_es: "ORAL-PROFILE IA: sistema inteligente para la gestión preventiva basada en perfiles de riesgo oral"
@@ -19,6 +21,7 @@
   role_es: "coinvestigador"
   where_en: "AI Projects Fund 2026, Universidad San Sebastián"
   where_es: "Fondo concursable para Proyectos de Inteligencia Artificial 2026, USS"
+  lab: true
 - when: "2026 – 2027"
   title_en: "REBECCA-IA: Ibero-American Network for Intelligent and Individualized Cancer Treatment with AI"
   title_es: "REBECCA-IA: Red Iberoamericana para el Control Inteligente e Individualizado en el tratamiento del Cáncer con IA"
@@ -26,6 +29,7 @@
   role_es: "colaborador"
   where_en: "CYTED Networks"
   where_es: "Redes CYTED"
+  lab: true
 - when: "2026 – 2027"
   title_en: "Twenty years of GES from those who implement it; Evaluation of the risk-based dental control program"
   title_es: "Veinte años del GES desde quienes lo implementan; Evaluación del programa Control con Enfoque de Riesgo Odontológico"
@@ -33,6 +37,7 @@
   role_es: "coinvestigador"
   where_en: "Public Policy Research Contest, IPSUSS"
   where_es: "Concurso de Investigación en Políticas Públicas, IPSUSS"
+  lab: true
 - when: "2025 – 2026"
   title_en: "SIMULA-Salud: generative-AI role-play for key competencies in Digital Health"
   title_es: "SIMULA-Salud: juego de roles con IA generativa para competencias clave en Salud Digital"
@@ -40,6 +45,7 @@
   role_es: "investigador principal"
   where_en: "Teaching Innovation and Research Projects, USS"
   where_es: "Proyectos de Innovación e Investigación en Docencia Universitaria, USS"
+  lab: true
 - when: "2021 – 2024"
   title_en: "Linguistic characterization of Chilean clinical text: towards automatic information extraction"
   title_es: "Caracterización lingüística del texto clínico chileno: hacia la extracción automática de información"

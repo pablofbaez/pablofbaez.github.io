@@ -3,6 +3,7 @@
   title_es: "Curso Dry-Lab de Invierno: introducción práctica a ciencia de datos e inteligencia artificial en salud"
   where_en: "Medical Technology, Universidad San Sebastián"
   where_es: "Tecnología Médica, Universidad San Sebastián"
+  lab: true
 - when: "2025"
   title_en: "Conference on Data and Artificial Intelligence in Health"
   title_es: "Jornada sobre Datos e Inteligencia Artificial en Salud"
@@ -10,11 +11,13 @@
   role_es: "organizador y anfitrión"
   where_en: "Faculty of Dentistry, Universidad San Sebastián"
   where_es: "Facultad de Odontología, Universidad San Sebastián"
+  lab: true
 - when: "2025"
   title_en: "From text to diagnosis: the power of normalizing health entities"
   title_es: "Del texto al diagnóstico: el poder de normalizar entidades en salud"
   where_en: "Data and AI in Health Group, Faculty of Dentistry, Universidad San Sebastián"
   where_es: "Grupo de Datos e Inteligencia Artificial en Salud, Facultad de Odontología, Universidad San Sebastián"
+  lab: true
 - when: "2023"
   title_en: "Update on molecular biology and data science for clinical diagnosis"
   title_es: "Actualización en biología molecular y data science para el diagnóstico clínico"

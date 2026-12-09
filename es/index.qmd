@@ -1,5 +1,5 @@
 ---
-pagetitle: "Pablo Báez Benavides"
+pagetitle: "Pablo Báez"
 description: "Investigador en procesamiento de lenguaje natural clínico e informática médica."
 image: ../assets/img/avatar.png
 listing:

@@ -9,6 +9,8 @@ website:
         text: Inicio
       - href: es/investigacion.qmd
         text: Investigación
+      - href: es/laboratorio.qmd
+        text: Laboratorio
       - href: es/publicaciones.qmd
         text: Publicaciones
       - href: es/docencia.qmd
