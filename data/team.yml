@@ -17,14 +17,17 @@
   name: "Mayoly Moncayo"
   role_en: "REDCap Technical Project Manager"
   role_es: "Gestora técnica de proyectos en REDCap"
+  photo: mayoly-moncayo.jpg
 - group_en: "Master's thesis students"
   group_es: "Tesistas de magíster"
   name: "Trinidad Treuer"
   role: "Generación y resolución de casos simulados de control de calidad interno en bioquímica clínica mediante modelos de lenguaje"
+  photo: trinidad-treuer.jpg
 - group_en: "Master's thesis students"
   group_es: "Tesistas de magíster"
   name: "Javiera Cárdenas"
   role: "Generación y resolución de casos simulados de control de calidad interno en bioquímica clínica mediante modelos de lenguaje"
+  photo: javiera-cardenas.jpg
 - group_en: "Master's thesis students"
   group_es: "Tesistas de magíster"
   name: "Karen Ximena Carrasco Neira"
