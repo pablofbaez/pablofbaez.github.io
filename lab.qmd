@@ -1,5 +1,9 @@
 ---
 title: "{{< var lab >}}"
+description: "Research in AI, data and learning in health sciences · Universidad San Sebastián"
+image: assets/lab/og-image.png
+body-classes: lab-page
+include-in-header: assets/lab/_head.html
 listing:
   - id: team
     contents: data/team.yml
@@ -18,6 +22,14 @@ listing:
       lab: true
     sort: false
 ---
+
+```{=html}
+<div class="lab-logo">
+  <img class="logo-light" src="/assets/lab/praxia-horizontal-color.svg" alt="PRAXIA Lab">
+  <img class="logo-dark" src="/assets/lab/praxia-horizontal-blanco.svg" alt="PRAXIA Lab">
+  <p class="lab-descriptor">Research in AI, Data and Learning in Health Sciences</p>
+</div>
+```
 
 {{< var lab >}} is a research group at [Universidad San Sebastián](https://www.uss.cl/), led by Pablo Báez, that studies how language technologies and artificial intelligence can improve **health care and the education of health professionals**. We bring together graduate and undergraduate students from health sciences and computer engineering.
 
@@ -45,3 +57,14 @@ listing:
 ## Join us
 
 We welcome master's and undergraduate students interested in thesis projects, internships or research assistantships on AI in health. Write to [pablo.baez@uss.cl](mailto:pablo.baez@uss.cl) with a short description of your interests.
+
+## Our name
+
+:::: {.lab-identity}
+```{=html}
+<img class="logo-light" src="/assets/lab/praxia-isotipo-color.svg" alt="" aria-hidden="true">
+<img class="logo-dark" src="/assets/lab/praxia-isotipo-blanco.svg" alt="" aria-hidden="true">
+```
+
+PRAXIA blends *praxis* —clinical and teaching practice— with AI. Our symbol is a hand made of connected nodes: human practice at the center, supported by a network of data and artificial intelligence. The lines radiating from the palm show that technology emerges from practice and returns to it; the orange dot at the fingertip stands for impact on health education and care.
+::::

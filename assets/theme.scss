@@ -188,6 +188,38 @@ a { text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
 .member-name { display: block; font-weight: 600; line-height: 1.3; }
 .member-role { display: block; color: var(--pb-muted); font-size: 0.9rem; line-height: 1.4; margin-top: 0.15rem; }
 
+// Lab page (PRAXIA Lab brand: assets/lab/)
+.lab-page {
+  --pb-accent: #138A85;
+  #title-block-header {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);
+  }
+  .member-initials { background: rgba(#138A85, 0.12); color: var(--pb-accent); }
+}
+.quarto-dark .lab-page, .lab-page.quarto-dark { --pb-accent: #3CC9C1; }
+.quarto-light .logo-dark, .quarto-dark .logo-light { display: none; }
+.lab-logo { margin: 1.5rem 0 1.75rem; }
+.lab-logo img { width: 100%; max-width: 560px; height: auto; display: block; }
+.lab-logo img[src*="praxia-horizontal-color"], .lab-logo img[src*="praxia-horizontal-blanco"] { max-width: 380px; }
+.lab-descriptor {
+  margin: 0.4rem 0 0;
+  color: var(--pb-muted);
+  font-size: 1.05rem;
+}
+.lab-identity {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 1.25rem;
+  align-items: start;
+  font-size: 0.95rem;
+  color: var(--pb-muted);
+}
+.lab-identity img { width: 96px; height: 96px; }
+@media (max-width: 576px) {
+  .lab-identity { grid-template-columns: 64px 1fr; gap: 1rem; }
+  .lab-identity img { width: 64px; height: 64px; }
+}
+
 // CV
 .cv .quarto-title h1.title { font-size: 2rem; }
 .cv-contact { color: var(--pb-muted); font-size: 0.95rem; }

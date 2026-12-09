@@ -11,6 +11,8 @@ website:
   favicon: assets/img/favicon.ico
   page-navigation: false
   search: false
+  open-graph: true
+  twitter-card: true
   page-footer:
     left: "© 2026 Pablo Báez Benavides"
     right:
