@@ -15,6 +15,8 @@ website:
         text: Publicaciones
       - href: es/docencia.qmd
         text: Docencia
+      - href: es/herramientas.qmd
+        text: Herramientas
       - href: es/cv.qmd
         text: CV
     right:

@@ -11,6 +11,7 @@ Personal website and CV of Pablo Báez Benavides, built with [Quarto](https://qu
 - `assets/img/team/` — lab member photos (see `data/team.yml`)
 - `assets/lab/` — PRAXIA Lab logos, favicon and share image (from the brand kit); `_head.html` gives the lab pages their own favicon
 - `assets/_bio-en.md`, `assets/_bio-es.md` — bio shared by the home page and the CV
+- `tools/` — standalone web tools, listed on the Tools page from `data/tools.yml` (screenshots in `assets/img/tools/`)
 - `assets/` — theme (`theme.scss`, `theme-dark.scss`), listing templates, images
 
 ## Build

@@ -1,0 +1,18 @@
+# Web tools in tools/ (standalone HTML pages). `image` is a screenshot in assets/img/tools/.
+- title: "BioAlign Lab"
+  url: /tools/bioalign.html
+  image: /assets/img/tools/bioalign.jpg
+  context_en: "Teaching · Medical Technology"
+  context_es: "Docencia · Tecnología Médica"
+  desc_en: "An interactive game to learn pairwise sequence alignment through three molecular-diagnosis cases: a rifampicin-resistance SNP in <em>rpoB</em> (<em>M. tuberculosis</em>), an indel in <em>mecA</em> (MRSA) and a divergent <em>blaKPC</em> variant in an ICU outbreak. Students shift sequences and insert gaps, follow their score live and compare it with the optimal Needleman–Wunsch alignment."
+  desc_es: "Juego interactivo para aprender alineamiento de secuencias a partir de tres casos de diagnóstico molecular: un SNP de resistencia a rifampicina en <em>rpoB</em> (<em>M. tuberculosis</em>), un indel en <em>mecA</em> (SARM) y una variante divergente de <em>blaKPC</em> en un brote en UCI. Los estudiantes desplazan secuencias e insertan gaps, ven su puntaje en vivo y lo comparan con el alineamiento óptimo de Needleman–Wunsch."
+- title_en: "Clinical record de-identifier"
+  title_es: "Desidentificador de registros clínicos"
+  url: /tools/desidentificador.html
+  image: /assets/img/tools/desidentificador.jpg
+  context_en: "Research · FCPIIDU-2026-032, PRAXIA Lab"
+  context_es: "Investigación · FCPIIDU-2026-032, PRAXIA Lab"
+  desc_en: "Removes personal data from clinical-observation spreadsheets (Excel) before research analysis: names of students, instructors and patients, RUT, emails, phone and record numbers, and exact dates, replaced by consistent codes or role tags. The coordinator reviews each suggestion and downloads the de-identified files with a report."
+  desc_es: "Elimina datos personales de planillas de observación clínica (Excel) antes del análisis de investigación: nombres de estudiantes, docentes y pacientes, RUT, correos, teléfonos, números de ficha y fechas exactas, que se reemplazan por códigos consistentes o etiquetas de rol. El coordinador revisa cada sugerencia y descarga los archivos desidentificados junto con un informe."
+  note_en: "Runs entirely in your browser: the page blocks all network connections, so no data leaves your computer."
+  note_es: "Funciona por completo en tu navegador: la página bloquea toda conexión de red, así que ningún dato sale de tu computador."

@@ -6,6 +6,7 @@ project:
     - "!es/"
   resources:
     - assets/img/
+    - tools/
 
 website:
   navbar:
@@ -20,6 +21,8 @@ website:
         text: Publications
       - href: teaching.qmd
         text: Teaching
+      - href: tools.qmd
+        text: Tools
       - href: cv.qmd
         text: CV
     right:

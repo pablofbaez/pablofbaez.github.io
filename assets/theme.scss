@@ -220,6 +220,35 @@ a { text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
   .lab-identity img { width: 64px; height: 64px; }
 }
 
+// Tools (data/tools.yml rendered by assets/tools.ejs)
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+.tool-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--pb-rule);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.tool-shot img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+  object-position: top;
+  border-bottom: 1px solid var(--pb-rule);
+}
+.tool-body { display: flex; flex-direction: column; gap: 0.5rem; padding: 1rem 1.15rem 1.2rem; flex: 1; }
+.tool-body p { margin: 0; font-size: 0.95rem; }
+.tool-body .btn { align-self: flex-start; margin-top: auto; }
+.tool-context { color: var(--pb-muted); font-size: 0.85rem; }
+.tool-title { margin: 0; font-size: 1.2rem; }
+.tool-note { color: var(--pb-muted); font-size: 0.88rem !important; }
+
 // CV
 .cv .quarto-title h1.title { font-size: 2rem; }
 .cv-contact { color: var(--pb-muted); font-size: 0.95rem; }

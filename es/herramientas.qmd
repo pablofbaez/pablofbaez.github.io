@@ -1,0 +1,14 @@
+---
+title: "Herramientas"
+description: "Herramientas web para docencia e investigación en ciencia de datos en salud."
+listing:
+  id: tools
+  contents: ../data/tools.yml
+  template: ../assets/tools.ejs
+  sort: false
+---
+
+Pequeñas herramientas web que he desarrollado para mis cursos y proyectos de investigación. Cada una se abre en su propia página y funciona directamente en el navegador, sin instalar nada.
+
+::: {#tools}
+:::

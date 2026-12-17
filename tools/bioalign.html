@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BioAlign Lab: Diagnóstico Molecular</title>
+  <style>
+    :root {
+      /* Paleta clínica moderna (Pizarra oscuro + acentos cian/esmeralda) */
+      --bg-app: #0b1120;
+      --bg-surface: #111827;
+      --bg-card: #1e293b;
+      --bg-elevated: #263348;
+      --border-subtle: #334155;
+      --border-accent: #0ea5e9;
+
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --accent-cyan: #06b6d4;
+      --accent-cyan-hover: #0891b2;
+      --accent-emerald: #10b981;
+      --accent-emerald-bg: rgba(16, 185, 129, 0.14);
+
+      /* Código de colores accesible para nucleótidos y gaps */
+      --nt-a-color: #34d399;
+      --nt-a-bg: rgba(16, 185, 129, 0.16);
+      --nt-a-border: #10b981;
+
+      --nt-t-color: #f87171;
+      --nt-t-bg: rgba(239, 68, 68, 0.16);
+      --nt-t-border: #ef4444;
+
+      --nt-c-color: #60a5fa;
+      --nt-c-bg: rgba(59, 130, 246, 0.16);
+      --nt-c-border: #3b82f6;
+
+      --nt-g-color: #fbbf24;
+      --nt-g-bg: rgba(245, 158, 11, 0.16);
+      --nt-g-border: #f59e0b;
+
+      --nt-gap-color: #94a3b8;
+      --nt-gap-bg: rgba(100, 116, 139, 0.12);
+      --nt-gap-border: #64748b;
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(16, 185, 129, 0.07) 0%, transparent 40%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding-bottom: 2.5rem;
+    }
+
+    /* Barra superior institucional */
+    .topbar {
+      background: rgba(17, 24, 39, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: 0.85rem 1.25rem;
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #06b6d4, #10b981);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 16px rgba(6, 182, 212, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .brand-title span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--accent-cyan);
+      font-weight: 500;
+    }
+
+    /* Selector de niveles en cabecera */
+    .level-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .level-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .level-pill:hover:not(:disabled) {
+      border-color: var(--accent-cyan);
+      color: var(--text-primary);
+    }
+
+    .level-pill.active {
+      background: rgba(6, 182, 212, 0.16);
+      border-color: var(--accent-cyan);
+      color: #67e8f9;
+      box-shadow: 0 0 12px rgba(6, 182, 212, 0.2);
+    }
+
+    .level-pill.completed {
+      border-color: var(--accent-emerald);
+      color: #6ee7b7;
+    }
+
+    .level-pill:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* Contenedor principal */
+    .container {
+      max-width: 1240px;
+      margin: 1.5rem auto 0;
+      padding: 0 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* Tarjeta de Caso Clínico + Reglas */
+    .top-grid {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 920px) {
+      .top-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .tag-clinical {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      background: rgba(6, 182, 212, 0.15);
+      color: #22d3ee;
+      border: 1px solid rgba(6, 182, 212, 0.35);
+    }
+
+    .tag-restriction {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .case-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .case-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.65rem;
+      padding: 0.5rem 0.75rem;
+      background: rgba(15, 23, 42, 0.55);
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(51, 65, 85, 0.7);
+    }
+
+    .case-meta strong {
+      color: #67e8f9;
+    }
+
+    .case-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Tarjeta de Reglas de Puntuación y Leyenda */
+    .rules-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .rule-box {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.5rem;
+      text-align: center;
+    }
+
+    .rule-val {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .rule-val.pos { color: var(--nt-a-color); }
+    .rule-val.neg-m { color: var(--nt-t-color); }
+    .rule-val.neg-g { color: var(--nt-gap-color); }
+
+    .rule-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.76rem;
+    }
+
+    .chip-A { background: var(--nt-a-bg); color: var(--nt-a-color); border: 1px solid var(--nt-a-border); }
+    .chip-T { background: var(--nt-t-bg); color: var(--nt-t-color); border: 1px solid var(--nt-t-border); }
+    .chip-C { background: var(--nt-c-bg); color: var(--nt-c-color); border: 1px solid var(--nt-c-border); }
+    .chip-G { background: var(--nt-g-bg); color: var(--nt-g-color); border: 1px solid var(--nt-g-border); }
+    .chip-gap { background: var(--nt-gap-bg); color: var(--nt-gap-color); border: 1px dashed var(--nt-gap-border); }
+
+    /* Panel de métricas en vivo */
+    .hud-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .metric-card.highlight {
+      border-color: var(--accent-cyan);
+      background: linear-gradient(145deg, #1e293b, #16293d);
+    }
+
+    .metric-card.danger {
+      border-color: #ef4444;
+      background: linear-gradient(145deg, #1e293b, #361b24);
+      animation: pulseWarn 1.2s infinite alternate;
+    }
+
+    @keyframes pulseWarn {
+      from { box-shadow: 0 0 0 rgba(239, 68, 68, 0.1); }
+      to { box-shadow: 0 0 14px rgba(239, 68, 68, 0.35); }
+    }
+
+    .metric-title {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .metric-value {
+      font-family: var(--font-mono);
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+
+    .metric-sub {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      margin-top: 0.2rem;
+    }
+
+    /* Estación de Alineamiento (Mesa de Trabajo) */
+    .workbench {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .workbench-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .workbench-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pedagogical-banner {
+      background: rgba(6, 182, 212, 0.1);
+      border-left: 3px solid var(--accent-cyan);
+      padding: 0.6rem 0.9rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.84rem;
+      color: #bae6fd;
+      margin-bottom: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .pedagogical-banner.locked {
+      background: rgba(245, 158, 11, 0.1);
+      border-left-color: #f59e0b;
+      color: #fde68a;
+    }
+
+    /* Matriz de secuencias con desplazamiento horizontal seguro */
+    .alignment-scroll {
+      width: 100%;
+      overflow-x: auto;
+      padding: 1rem 0.5rem 1.25rem;
+      background: #090e1a;
+      border-radius: var(--radius-md);
+      border: 1px solid #1e293b;
+      margin-bottom: 1.15rem;
+    }
+
+    .alignment-matrix {
+      display: inline-flex;
+      flex-direction: column;
+      min-width: 100%;
+      padding: 0 0.75rem;
+      gap: 0.45rem;
+    }
+
+    .seq-row {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .row-label {
+      width: 128px;
+      min-width: 128px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      padding-right: 0.5rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .row-label span {
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .cells-track {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Botón intercalado +Gap */
+    .gap-insert-btn {
+      width: 22px;
+      height: 44px;
+      border-radius: 6px;
+      border: 1px dashed rgba(148, 163, 184, 0.4);
+      background: rgba(30, 41, 59, 0.55);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .gap-insert-btn:hover {
+      background: rgba(6, 182, 212, 0.22);
+      border-color: var(--accent-cyan);
+      color: #67e8f9;
+      transform: scale(1.06);
+    }
+
+    .gap-insert-spacer {
+      width: 22px;
+      flex-shrink: 0;
+    }
+
+    /* Celda de Nucleótido */
+    .base-cell {
+      width: 44px;
+      height: 48px;
+      border-radius: 9px;
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      user-select: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .base-cell .pos-idx {
+      position: absolute;
+      top: 2px;
+      right: 4px;
+      font-size: 0.58rem;
+      font-weight: 500;
+      opacity: 0.65;
+    }
+
+    .base-A {
+      background: var(--nt-a-bg);
+      color: var(--nt-a-color);
+      border: 1.5px solid var(--nt-a-border);
+    }
+
+    .base-T {
+      background: var(--nt-t-bg);
+      color: var(--nt-t-color);
+      border: 1.5px solid var(--nt-t-border);
+    }
+
+    .base-C {
+      background: var(--nt-c-bg);
+      color: var(--nt-c-color);
+      border: 1.5px solid var(--nt-c-border);
+    }
+
+    .base-G {
+      background: var(--nt-g-bg);
+      color: var(--nt-g-color);
+      border: 1.5px solid var(--nt-g-border);
+    }
+
+    .base-gap {
+      background: var(--nt-gap-bg);
+      color: var(--nt-gap-color);
+      border: 1.5px dashed var(--nt-gap-border);
+    }
+
+    .base-gap.removable {
+      cursor: pointer;
+    }
+
+    .base-gap.removable:hover {
+      background: rgba(239, 68, 68, 0.22);
+      border-color: #ef4444;
+      color: #fca5a5;
+    }
+
+    .base-gap.removable::after {
+      content: '×';
+      position: absolute;
+      top: 1px;
+      right: 4px;
+      font-size: 0.72rem;
+      color: #f87171;
+    }
+
+    .base-empty {
+      background: transparent;
+      border: 1px dotted rgba(71, 85, 105, 0.45);
+      color: rgba(148, 163, 184, 0.35);
+      font-size: 0.85rem;
+    }
+
+    /* Conectores centrales */
+    .connector-cell {
+      width: 44px;
+      height: 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .conn-match {
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .conn-mismatch {
+      color: #f87171;
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    .conn-gap {
+      color: #94a3b8;
+      background: rgba(100, 116, 139, 0.08);
+    }
+
+    .conn-score {
+      font-size: 0.62rem;
+      line-height: 1;
+      margin-top: 1px;
+    }
+
+    /* Controles inferiores de acción */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.05rem;
+      border-radius: 10px;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--bg-elevated);
+      border-color: #64748b;
+      transform: translateY(-1px);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-shift {
+      background: rgba(6, 182, 212, 0.14);
+      border-color: rgba(6, 182, 212, 0.45);
+      color: #67e8f9;
+    }
+
+    .btn-shift:hover:not(:disabled) {
+      background: rgba(6, 182, 212, 0.25);
+      border-color: var(--accent-cyan);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #10b981);
+      border: none;
+      color: #04131c;
+      font-weight: 700;
+      padding: 0.7rem 1.35rem;
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.08);
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.42);
+    }
+
+    .btn-danger {
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(239, 68, 68, 0.18);
+    }
+
+    /* Toast / Mensaje no intrusivo */
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: #1e293b;
+      border: 1px solid var(--accent-cyan);
+      color: var(--text-primary);
+      padding: 0.75rem 1.1rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      z-index: 90;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Modal de Retroalimentación Pedagógica */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 8, 18, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      max-width: 820px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 1.5rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
+      animation: modalIn 0.24s ease-out;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.96) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 1rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.4rem;
+    }
+
+    .status-optimal {
+      background: rgba(16, 185, 129, 0.18);
+      color: #34d399;
+      border: 1px solid #10b981;
+    }
+
+    .status-acceptable {
+      background: rgba(6, 182, 212, 0.18);
+      color: #38bdf8;
+      border: 1px solid #0ea5e9;
+    }
+
+    .status-suboptimal {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+      border: 1px solid #f59e0b;
+    }
+
+    .score-comparison {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    @media (max-width: 600px) {
+      .score-comparison {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .comp-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 0.85rem;
+      text-align: center;
+    }
+
+    .comp-box span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .comp-box strong {
+      font-family: var(--font-mono);
+      font-size: 1.55rem;
+      color: var(--text-primary);
+    }
+
+    /* Tabla de resumen de aciertos */
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1.25rem;
+      font-size: 0.88rem;
+      background: var(--bg-card);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .summary-table th,
+    .summary-table td {
+      padding: 0.65rem 0.85rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .summary-table th {
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .summary-table td.num {
+      font-family: var(--font-mono);
+      text-align: right;
+      font-weight: 600;
+    }
+
+    .summary-table tr.total-row td {
+      background: rgba(6, 182, 212, 0.1);
+      font-weight: 700;
+      color: #67e8f9;
+      border-bottom: none;
+    }
+
+    /* Visor de alineación óptima */
+    .optimal-viewer {
+      background: #090e1a;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.85rem;
+      margin-bottom: 1.25rem;
+      overflow-x: auto;
+    }
+
+    .opt-line {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      letter-spacing: 0.18em;
+      white-space: pre;
+      line-height: 1.55;
+    }
+
+    /* Bloque de análisis clínico (Sensibilidad y Especificidad) */
+    .clinical-analysis {
+      background: rgba(16, 185, 129, 0.07);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .clinical-analysis h4 {
+      font-size: 0.95rem;
+      color: #34d399;
+      margin-bottom: 0.55rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .clinical-analysis p {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.55rem;
+    }
+
+    .clinical-analysis p:last-child {
+      margin-bottom: 0;
+    }
+
+    .modal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Cabecera institucional -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#04131c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 15c6.667-6 13.333 0 20-6"/>
+            <path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/>
+            <path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/>
+            <path d="M17 6l-2.5-2.5"/>
+            <path d="M14 8l-1-1"/>
+            <path d="M7 18l2.5 2.5"/>
+            <path d="M3.5 14.5l.5.5"/>
+            <path d="M20 9l.5.5"/>
+            <path d="M6.5 12.5l1 1"/>
+            <path d="M16.5 10.5l1 1"/>
+            <path d="M10 16l1.5 1.5"/>
+          </svg>
+        </div>
+        <div class="brand-title">
+          <h1>BioAlign Lab: Diagnóstico Molecular</h1>
+          <span>Unidad de Bioinformática Clínica · Tecnología Médica</span>
+        </div>
+      </div>
+
+      <nav class="level-nav" aria-label="Niveles clínicos">
+        <button class="level-pill active" id="nav-lvl-0" onclick="selectLevel(0)">
+          <span class="badge-dot"></span> Nivel 1: SNPs (rpoB)
+        </button>
+        <button class="level-pill" id="nav-lvl-1" onclick="selectLevel(1)">
+          <span class="badge-dot"></span> Nivel 2: Indels (mecA)
+        </button>
+        <button class="level-pill" id="nav-lvl-2" onclick="selectLevel(2)">
+          <span class="badge-dot"></span> Nivel 3: Brote UCI (blaKPC)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Contexto Clínico y Reglas de Puntuación -->
+    <section class="top-grid">
+      <article class="card">
+        <div class="card-header">
+          <span class="tag-clinical" id="case-badge">Caso Clínico 01 · Bacteriología Molecular</span>
+          <span class="tag-restriction" id="case-restriction">Sin gaps · Solo desplazamiento</span>
+        </div>
+        <h2 class="case-title" id="case-title">Detección de Mutación Puntual (SNP) en Gen rpoB</h2>
+        <div class="case-meta" id="case-meta">
+          <span><strong>Patógeno:</strong> <em>Mycobacterium tuberculosis</em></span>
+          <span><strong>Diana:</strong> Gen <em>rpoB</em> (codón 531)</span>
+          <span><strong>Muestra:</strong> Esputo PCR+</span>
+        </div>
+        <p class="case-desc" id="case-desc">
+          Alinee la lectura obtenida por secuenciación Sanger del paciente contra la secuencia de referencia sensible a rifampicina. Identifique el marco correcto desplazando la lectura y detecte la sustitución puntual (SNP) asociada a resistencia.
+        </p>
+      </article>
+
+      <aside class="card">
+        <div class="card-header">
+          <span class="tag-clinical" style="background: rgba(16,185,129,0.14); color: #34d399; border-color: rgba(16,185,129,0.35);">
+            Matriz de Puntuación Clásica
+          </span>
+        </div>
+        <div class="rules-list">
+          <div class="rule-box">
+            <span class="rule-val pos">+2</span>
+            <span class="rule-label">Match (|)</span>
+          </div>
+          <div class="rule-box">
+            <span class="rule-val neg-m">-1</span>
+            <span class="rule-label">Mismatch (×)</span>
+          </div>
+          <div class="rule-box">
+            <span class="rule-val neg-g">-2</span>
+            <span class="rule-label">Gap (·)</span>
+          </div>
+        </div>
+        <div class="legend-row">
+          <span>Código ADN:</span>
+          <span class="legend-chip chip-A">A Adenina</span>
+          <span class="legend-chip chip-T">T Timina</span>
+          <span class="legend-chip chip-C">C Citosina</span>
+          <span class="legend-chip chip-G">G Guanina</span>
+          <span class="legend-chip chip-gap">- Gap</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Panel de métricas en vivo -->
+    <section class="hud-bar" aria-label="Métricas de alineamiento en tiempo real">
+      <div class="metric-card highlight">
+        <span class="metric-title">Puntaje Actual</span>
+        <span class="metric-value" id="hud-score">0</span>
+        <span class="metric-sub" id="hud-opt-hint">Meta óptima: calculando...</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-title">Matches (+2)</span>
+        <span class="metric-value" style="color: var(--nt-a-color);" id="hud-matches">0</span>
+        <span class="metric-sub" id="hud-matches-pts">0 pts</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-title">Mismatches (-1)</span>
+        <span class="metric-value" style="color: var(--nt-t-color);" id="hud-mismatches">0</span>
+        <span class="metric-sub" id="hud-mismatches-pts">0 pts</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-title">Gaps (-2)</span>
+        <span class="metric-value" style="color: var(--nt-gap-color);" id="hud-gaps">0</span>
+        <span class="metric-sub" id="hud-gaps-pts">0 pts</span>
+      </div>
+      <div class="metric-card" id="hud-moves-card">
+        <span class="metric-title">Movimientos</span>
+        <span class="metric-value" id="hud-moves">0</span>
+        <span class="metric-sub" id="hud-moves-limit">Sin límite</span>
+      </div>
+      <div class="metric-card" id="hud-timer-card" style="display: none;">
+        <span class="metric-title">Tiempo Restante</span>
+        <span class="metric-value" id="hud-timer">01:30</span>
+        <span class="metric-sub">Protocolo urgencia UCI</span>
+      </div>
+    </section>
+
+    <!-- Estación de Alineamiento -->
+    <section class="workbench">
+      <div class="workbench-header">
+        <div class="workbench-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2.2">
+            <rect x="3" y="4" width="18" height="4" rx="1"/>
+            <rect x="3" y="16" width="18" height="4" rx="1"/>
+            <line x1="7" y1="8" x2="7" y2="16"/>
+            <line x1="12" y1="8" x2="12" y2="16"/>
+            <line x1="17" y1="8" x2="17" y2="16"/>
+          </svg>
+          <span>Estación de Alineamiento Pareado Global</span>
+        </div>
+        <span style="font-size: 0.78rem; color: var(--text-muted); font-family: var(--font-mono);">
+          5' ────────────────────────▶ 3'
+        </span>
+      </div>
+
+      <div class="pedagogical-banner" id="pedagogical-banner">
+        <span id="banner-text">Nivel 1: Inserción de gaps bloqueada. Utilice los botones de desplazamiento lateral para encuadrar la secuencia clínica y localizar el SNP.</span>
+      </div>
+
+      <div class="alignment-scroll">
+        <div class="alignment-matrix" id="alignment-matrix">
+          <!-- Renderizado dinámico de Referencia, Conectores y Paciente -->
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="btn-group">
+          <button class="btn btn-shift" id="btn-shift-left" onclick="shiftPatient(-1)" title="Desplazar secuencia del paciente a la izquierda (Tecla ←)">
+            ◀ Desplazar Izq.
+          </button>
+          <button class="btn btn-shift" id="btn-shift-right" onclick="shiftPatient(1)" title="Desplazar secuencia del paciente a la derecha (Tecla →)">
+            Desplazar Der. ▶
+          </button>
+          <button class="btn" id="btn-undo" onclick="undoMove()" disabled>
+            ↩ Deshacer
+          </button>
+          <button class="btn btn-danger" onclick="resetCurrentLevel()">
+            ↻ Reiniciar Nivel
+          </button>
+        </div>
+
+        <div class="btn-group">
+          <button class="btn btn-primary" id="btn-validate" onclick="validateAlignment()">
+            ✓ Validar Diagnóstico
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Notificación flotante -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Modal de Resultados y Retroalimentación Pedagógica -->
+  <div class="modal-backdrop" id="result-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="status-badge status-optimal" id="modal-status-badge">Alineamiento Óptimo</span>
+          <h3 id="modal-title" style="font-size: 1.3rem; font-weight: 700;">Informe de Validación Bioinformática</h3>
+          <p id="modal-subtitle" style="font-size: 0.86rem; color: var(--text-muted); margin-top: 0.2rem;"></p>
+        </div>
+        <button class="btn" onclick="closeModal()" aria-label="Cerrar informe">✕</button>
+      </div>
+
+      <div class="score-comparison">
+        <div class="comp-box">
+          <span>Tu Puntaje</span>
+          <strong id="res-user-score" style="color: #67e8f9;">0</strong>
+        </div>
+        <div class="comp-box">
+          <span>Puntaje Óptimo (N-W)</span>
+          <strong id="res-opt-score" style="color: #34d399;">0</strong>
+        </div>
+        <div class="comp-box">
+          <span>Eficiencia Diagnóstica</span>
+          <strong id="res-efficiency">100%</strong>
+        </div>
+      </div>
+
+      <!-- Tabla de resumen de aciertos -->
+      <table class="summary-table" aria-label="Tabla de resumen de aciertos">
+        <thead>
+          <tr>
+            <th>Parámetro de Alineamiento</th>
+            <th style="text-align: right;">Cantidad</th>
+            <th style="text-align: right;">Valor Unitario</th>
+            <th style="text-align: right;">Subtotal</th>
+          </tr>
+        </thead>
+        <tbody id="summary-tbody"></tbody>
+      </table>
+
+      <!-- Alternador para visualizar la alineación óptima -->
+      <div style="margin-bottom: 1rem;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
+          <strong style="font-size: 0.86rem; color: var(--text-primary);">Comparación de Alineación Óptima de Referencia</strong>
+          <button class="btn" style="padding: 0.35rem 0.7rem; font-size: 0.78rem;" id="btn-toggle-opt" onclick="toggleOptimalView()">
+            Ocultar Alineación Óptima
+          </button>
+        </div>
+        <div class="optimal-viewer" id="optimal-viewer">
+          <div class="opt-line" id="opt-align-display"></div>
+        </div>
+      </div>
+
+      <!-- Retroalimentación pedagógica sobre Sensibilidad y Especificidad -->
+      <div class="clinical-analysis" id="clinical-analysis"></div>
+
+      <div class="modal-footer">
+        <button class="btn" onclick="retryFromModal()">↻ Reintentar Nivel</button>
+        <button class="btn btn-primary" id="btn-next-level" onclick="nextLevelFromModal()">
+          Avanzar al Siguiente Nivel ▶
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * MOTOR BIOINFORMÁTICO Y LÓGICA DEL JUEGO: BioAlign Lab
+     * Sistema de puntuación clásico: Match = +2, Mismatch = -1, Gap = -2
+     * =========================================================================
+     */
+
+    const SCORING = {
+      MATCH: 2,
+      MISMATCH: -1,
+      GAP: -2
+    };
+
+    /**
+     * Definición de los 3 niveles progresivos con casos clínicos reales
+     */
+    const LEVELS = [
+      {
+        id: 0,
+        badge: "Caso Clínico 01 · Bacteriología Molecular",
+        title: "Detección de Mutación Puntual (SNP) en Gen rpoB",
+        pathogen: "Mycobacterium tuberculosis",
+        target: "Gen rpoB (región RRDR, codón 531)",
+        sample: "Esputo bacilífero · Secuenciación Sanger",
+        description:
+          "La muestra clínica presenta un desfase inicial de lectura (-1 pb) respecto al genoma de referencia H37Rv. Desplace lateralmente la secuencia del paciente para encuadrarla sin introducir gaps y localice la mutación puntual (C>T) que confiere resistencia a rifampicina.",
+        restrictionLabel: "Nivel 1: Sin gaps (Solo desplazamiento)",
+        bannerText:
+          "Nivel 1: Inserción de gaps bloqueada. Desplace la secuencia del paciente a la derecha o izquierda para maximizar coincidencias e identificar el SNP.",
+        allowGaps: false,
+        refSeq: "GCACCAGCCAGCT",
+        patSeq: "CACCAGTCAGCT",
+        initialOffset: 0, // Inicia desfasada 1 posición a la izquierda respecto a GCACCAGCCAGCT
+        maxMoves: null,
+        timeLimit: null,
+        pedagogy: {
+          title: "Impacto Diagnóstico de los SNPs en Sondas y Cebadores (qPCR / Secuenciación)",
+          sensitivity:
+            "Sensibilidad Diagnóstica: Cuando ocurre una mutación puntual (SNP) como C>T en el codón 531 de rpoB, una sonda TaqMan o Molecular Beacon diseñada para la cepa silvestre (wild-type) pierde afinidad térmica (disminuye la Tm). Si el algoritmo o protocolo exige 100% de identidad sin tolerar mismatches, se producirán falsos negativos en la detección del patógeno.",
+          specificity:
+            "Especificidad Analítica: Por el contrario, en ensayos de genotipificación de resistencia (como GeneXpert MTB/RIF), penalizar adecuadamente cada mismatch (-1) permite discriminar entre una cepa sensible y una mutante resistente. Si la temperatura de annealing es demasiado baja o se toleran múltiples mismatches, ocurre hibridación inespecífica y falsos positivos."
+        }
+      },
+      {
+        id: 1,
+        badge: "Caso Clínico 02 · Resistencia Antimicrobiana",
+        title: "Deleción Interna (Indel) en Región Reguladora mecA",
+        pathogen: "Staphylococcus aureus (MRSA)",
+        target: "Región promotora / reguladora mecA",
+        sample: "Hemocultivo positivo · PCR punto final",
+        description:
+          "La cepa aislada sufrió una deleción interna de 2 nucleótidos (GA) en su región reguladora. Sin el uso de gaps, toda la región 3' posterior queda fuera de marco produciendo múltiples mismatches artificiales. Inserte gaps estratégicos en la secuencia del paciente para restaurar el alineamiento.",
+        restrictionLabel: "Nivel 2: Gaps habilitados (Indels)",
+        bannerText:
+          "Nivel 2: Haga clic en los botones '+Gap' entre bases para abrir un espacio (-) donde ocurrió la deleción. Puede eliminar cualquier gap haciendo clic sobre él.",
+        allowGaps: true,
+        refSeq: "ATGCGATCGTAGC",
+        patSeq: "ATGCTCGTAGC",
+        initialOffset: 0,
+        maxMoves: null,
+        timeLimit: null,
+        pedagogy: {
+          title: "Rol de los Gaps (Indels) en la Sensibilidad y Especificidad Molecular",
+          sensitivity:
+            "Sensibilidad Diagnóstica: Las inserciones o deleciones (indels) desplazan el marco de lectura del alineamiento. Si un software de diagnóstico o un diseño de primers no permite gaps (penalización infinita), toda la secuencia río abajo se evalúa como mismatch, provocando el fallo de amplificación o la pérdida de detección de variantes clínicas (falsos negativos).",
+          specificity:
+            "Especificidad Analítica: Aunque abrir un gap (-2) es más costoso que un mismatch (-1), su uso estratégico evita decenas de falsos mismatches consecutivos. Sin embargo, si se reduce demasiado la penalización por gap (ej. 0 o -0.5), el alineador fragmentará artificialmente secuencias no relacionadas para forzar coincidencias azarosas, reduciendo drásticamente la especificidad."
+        }
+      },
+      {
+        id: 2,
+        badge: "Caso Clínico 03 · Alerta Epidemiológica UCI",
+        title: "Variante Divergente con Inserción y SNPs en blaKPC",
+        pathogen: "Klebsiella pneumoniae carbapenemasa+",
+        target: "Gen blaKPC (variante emergente UCI)",
+        sample: "Hisopado rectal vigilancia · Urgencia",
+        description:
+          "Brote intrahospitalario en Unidad de Cuidados Intensivos. La cepa presenta alta divergencia: dos sustituciones puntuales (SNPs) y una inserción de Adenina (A) en la muestra del paciente. Realice el alineamiento óptimo en menos de 90 segundos y máximo 12 movimientos.",
+        restrictionLabel: "Nivel 3: Límite 90s y máx. 12 movimientos",
+        bannerText:
+          "Nivel 3 (Urgencia): Combine desplazamiento e inserción de gaps en la secuencia de Referencia o del Paciente antes de agotar los 12 movimientos o el tiempo.",
+        allowGaps: true,
+        refSeq: "CGTAGCTACGATCG",
+        patSeq: "CGTTGCTAACGATCA",
+        initialOffset: 0,
+        maxMoves: 12,
+        timeLimit: 90,
+        pedagogy: {
+          title: "Equilibrio entre Divergencia Evolutiva, Sensibilidad y Especificidad en Brotes",
+          sensitivity:
+            "Sensibilidad Diagnóstica: Los patógenos multirresistentes hospitalarios acumulan rápidamente SNPs e inserciones en genes de carbapenemasas (blaKPC). Si los cebadores de vigilancia epidemiológica caen sobre una inserción no contemplada en el alineamiento, la PCR puede fallar y dejar escapar un portador asintomático en UCI (falso negativo crítico).",
+          specificity:
+            "Especificidad Analítica: En secuencias divergentes, el algoritmo de Needleman-Wunsch encuentra el equilibrio matemático exacto entre aceptar un mismatch (-1) o abrir un gap (-2). Mantener este umbral riguroso asegura que solo se confirmen homólogos reales del gen blaKPC sin confundirlos con otras beta-lactamasas de espectro extendido (BLEE)."
+        }
+      }
+    ];
+
+    /**
+     * Algoritmo de Needleman-Wunsch para alineamiento global exacto
+     * Calcula el puntaje óptimo y reconstruye las secuencias alineadas con gaps.
+     */
+    function computeNeedlemanWunsch(seq1, seq2) {
+      const n = seq1.length;
+      const m = seq2.length;
+      const dp = Array.from({ length: n + 1 }, () => Array(m + 1).fill(0));
+
+      for (let i = 0; i <= n; i++) dp[i][0] = i * SCORING.GAP;
+      for (let j = 0; j <= m; j++) dp[0][j] = j * SCORING.GAP;
+
+      for (let i = 1; i <= n; i++) {
+        for (let j = 1; j <= m; j++) {
+          const diagScore =
+            dp[i - 1][j - 1] +
+            (seq1[i - 1] === seq2[j - 1] ? SCORING.MATCH : SCORING.MISMATCH);
+          const upScore = dp[i - 1][j] + SCORING.GAP;
+          const leftScore = dp[i][j - 1] + SCORING.GAP;
+          dp[i][j] = Math.max(diagScore, upScore, leftScore);
+        }
+      }
+
+      // Traceback para reconstruir el alineamiento óptimo
+      let align1 = "";
+      let align2 = "";
+      let i = n;
+      let j = m;
+
+      while (i > 0 || j > 0) {
+        if (
+          i > 0 &&
+          j > 0 &&
+          dp[i][j] ===
+            dp[i - 1][j - 1] +
+              (seq1[i - 1] === seq2[j - 1] ? SCORING.MATCH : SCORING.MISMATCH)
+        ) {
+          align1 = seq1[i - 1] + align1;
+          align2 = seq2[j - 1] + align2;
+          i--;
+          j--;
+        } else if (i > 0 && dp[i][j] === dp[i - 1][j] + SCORING.GAP) {
+          align1 = seq1[i - 1] + align1;
+          align2 = "-" + align2;
+          i--;
+        } else {
+          align1 = "-" + align1;
+          align2 = seq2[j - 1] + align2;
+          j--;
+        }
+      }
+
+      return {
+        score: dp[n][m],
+        alignedRef: align1,
+        alignedPat: align2
+      };
+    }
+
+    /**
+     * Estado global de la aplicación
+     */
+    const state = {
+      currentLevelIdx: 0,
+      completedLevels: [false, false, false],
+      bestScores: [null, null, null],
+      refTokens: [], // Array de caracteres ('A','T','C','G','-')
+      patTokens: [], // Array de caracteres ('A','T','C','G','-')
+      patOffset: 0,  // Desplazamiento entero de la fila del paciente respecto a la columna 0
+      moves: 0,
+      history: [],
+      optimalSolution: null,
+      timerSeconds: 0,
+      timerInterval: null,
+      showOptimalInModal: true,
+      levelLocked: false
+    };
+
+    /**
+     * Inicializa o reinicia un nivel específico
+     */
+    function selectLevel(idx) {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+
+      state.currentLevelIdx = idx;
+      const lvl = LEVELS[idx];
+
+      state.refTokens = lvl.refSeq.split("");
+      state.patTokens = lvl.patSeq.split("");
+      state.patOffset = lvl.initialOffset;
+      state.moves = 0;
+      state.history = [];
+      state.levelLocked = false;
+      state.optimalSolution = computeNeedlemanWunsch(lvl.refSeq, lvl.patSeq);
+
+      // Actualizar navegación superior
+      LEVELS.forEach((_, i) => {
+        const pill = document.getElementById(`nav-lvl-${i}`);
+        pill.classList.toggle("active", i === idx);
+        pill.classList.toggle("completed", state.completedLevels[i]);
+      });
+
+      // Actualizar información clínica
+      document.getElementById("case-badge").textContent = lvl.badge;
+      document.getElementById("case-restriction").textContent = lvl.restrictionLabel;
+      document.getElementById("case-title").textContent = lvl.title;
+      document.getElementById("case-meta").innerHTML = `
+        <span><strong>Patógeno:</strong> <em>${lvl.pathogen}</em></span>
+        <span><strong>Diana:</strong> ${lvl.target}</span>
+        <span><strong>Muestra:</strong> ${lvl.sample}</span>
+      `;
+      document.getElementById("case-desc").textContent = lvl.description;
+
+      const banner = document.getElementById("pedagogical-banner");
+      banner.classList.toggle("locked", !lvl.allowGaps);
+      document.getElementById("banner-text").textContent = lvl.bannerText;
+
+      // Configurar límites de movimientos y temporizador (Nivel 3)
+      const movesLimitEl = document.getElementById("hud-moves-limit");
+      movesLimitEl.textContent = lvl.maxMoves
+        ? `Máximo ${lvl.maxMoves} mov.`
+        : "Sin límite";
+
+      const timerCard = document.getElementById("hud-timer-card");
+      if (lvl.timeLimit) {
+        timerCard.style.display = "flex";
+        timerCard.classList.remove("danger");
+        state.timerSeconds = lvl.timeLimit;
+        updateTimerDisplay();
+        state.timerInterval = setInterval(() => {
+          state.timerSeconds--;
+          updateTimerDisplay();
+          if (state.timerSeconds <= 15) {
+            timerCard.classList.add("danger");
+          }
+          if (state.timerSeconds <= 0) {
+            clearInterval(state.timerInterval);
+            state.timerInterval = null;
+            state.levelLocked = true;
+            showToast("Tiempo agotado en protocolo UCI. Validando resultado actual...");
+            setTimeout(() => validateAlignment(true), 650);
+          }
+        }, 1000);
+      } else {
+        timerCard.style.display = "none";
+      }
+
+      renderBoard();
+    }
+
+    function resetCurrentLevel() {
+      selectLevel(state.currentLevelIdx);
+      showToast("Nivel reiniciado a la secuencia clínica original.");
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(Math.max(0, state.timerSeconds) / 60);
+      const secs = Math.max(0, state.timerSeconds) % 60;
+      document.getElementById("hud-timer").textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    /**
+     * Guarda una instantánea del estado antes de ejecutar una acción del usuario
+     */
+    function pushHistory() {
+      state.history.push({
+        refTokens: [...state.refTokens],
+        patTokens: [...state.patTokens],
+        patOffset: state.patOffset,
+        moves: state.moves
+      });
+    }
+
+    function undoMove() {
+      if (state.history.length === 0 || state.levelLocked) return;
+      const prev = state.history.pop();
+      state.refTokens = prev.refTokens;
+      state.patTokens = prev.patTokens;
+      state.patOffset = prev.patOffset;
+      state.moves = prev.moves;
+      renderBoard();
+    }
+
+    function consumeMove() {
+      const lvl = LEVELS[state.currentLevelIdx];
+      state.moves++;
+      if (lvl.maxMoves && state.moves >= lvl.maxMoves) {
+        showToast("Has alcanzado el límite máximo de 12 movimientos.");
+      }
+    }
+
+    function canPerformAction() {
+      const lvl = LEVELS[state.currentLevelIdx];
+      if (state.levelLocked) {
+        showToast("El nivel ha finalizado. Reinicie o valide el diagnóstico.");
+        return false;
+      }
+      if (lvl.maxMoves && state.moves >= lvl.maxMoves) {
+        showToast(`Límite de ${lvl.maxMoves} movimientos alcanzado. Valide o deshaga.`);
+        return false;
+      }
+      return true;
+    }
+
+    /**
+     * Desplazamiento lateral de la secuencia del paciente
+     */
+    function shiftPatient(delta) {
+      if (!canPerformAction()) return;
+      const minOffset = -state.patTokens.length + 1;
+      const maxOffset = state.refTokens.length - 1;
+      const nextOffset = state.patOffset + delta;
+
+      if (nextOffset < minOffset || nextOffset > maxOffset) {
+        showToast("Límite de solapamiento alcanzado.");
+        return;
+      }
+
+      pushHistory();
+      state.patOffset = nextOffset;
+      consumeMove();
+      renderBoard();
+    }
+
+    /**
+     * Inserción de un gap '-' en Referencia o Paciente en el índice dado
+     */
+    function insertGap(target, index) {
+      const lvl = LEVELS[state.currentLevelIdx];
+      if (!lvl.allowGaps) {
+        showToast("Nivel 1: La inserción de gaps está deshabilitada.");
+        return;
+      }
+      if (!canPerformAction()) return;
+
+      pushHistory();
+      if (target === "ref") {
+        state.refTokens.splice(index, 0, "-");
+      } else {
+        state.patTokens.splice(index, 0, "-");
+      }
+      consumeMove();
+      renderBoard();
+    }
+
+    /**
+     * Eliminación de un gap '-' insertado por el estudiante
+     */
+    function removeGap(target, index) {
+      const lvl = LEVELS[state.currentLevelIdx];
+      if (!lvl.allowGaps || !canPerformAction()) return;
+
+      const arr = target === "ref" ? state.refTokens : state.patTokens;
+      if (arr[index] !== "-") return;
+
+      pushHistory();
+      arr.splice(index, 1);
+      consumeMove();
+      renderBoard();
+    }
+
+    /**
+     * Calcula métricas y puntuación de cada columna alineada en tiempo real
+     */
+    function evaluateCurrentAlignment() {
+      const startCol = Math.min(0, state.patOffset);
+      const endCol = Math.max(
+        state.refTokens.length,
+        state.patOffset + state.patTokens.length
+      );
+
+      let matches = 0;
+      let mismatches = 0;
+      let gaps = 0;
+      const columns = [];
+
+      for (let col = startCol; col < endCol; col++) {
+        const refIdx = col;
+        const patIdx = col - state.patOffset;
+
+        const refChar =
+          refIdx >= 0 && refIdx < state.refTokens.length
+            ? state.refTokens[refIdx]
+            : null;
+        const patChar =
+          patIdx >= 0 && patIdx < state.patTokens.length
+            ? state.patTokens[patIdx]
+            : null;
+
+        let status = "empty";
+        let symbol = "·";
+        let deltaScore = 0;
+
+        if (refChar && patChar) {
+          if (refChar === "-" || patChar === "-") {
+            status = "gap";
+            symbol = "·";
+            deltaScore = SCORING.GAP;
+            gaps++;
+          } else if (refChar === patChar) {
+            status = "match";
+            symbol = "|";
+            deltaScore = SCORING.MATCH;
+            matches++;
+          } else {
+            status = "mismatch";
+            symbol = "×";
+            deltaScore = SCORING.MISMATCH;
+            mismatches++;
+          }
+        } else if (refChar || patChar) {
+          // Extremo colgante (terminal gap) también penaliza como gap (-2)
+          status = "gap";
+          symbol = "·";
+          deltaScore = SCORING.GAP;
+          gaps++;
+        }
+
+        columns.push({
+          col,
+          refIdx,
+          patIdx,
+          refChar,
+          patChar,
+          status,
+          symbol,
+          deltaScore
+        });
+      }
+
+      const totalScore =
+        matches * SCORING.MATCH +
+        mismatches * SCORING.MISMATCH +
+        gaps * SCORING.GAP;
+
+      return {
+        columns,
+        matches,
+        mismatches,
+        gaps,
+        totalScore
+      };
+    }
+
+    /**
+     * Renderiza la matriz interactiva y actualiza el HUD en vivo
+     */
+    function renderBoard() {
+      const lvl = LEVELS[state.currentLevelIdx];
+      const evalData = evaluateCurrentAlignment();
+      const matrix = document.getElementById("alignment-matrix");
+
+      // Actualizar HUD
+      document.getElementById("hud-score").textContent =
+        evalData.totalScore > 0 ? `+${evalData.totalScore}` : `${evalData.totalScore}`;
+      document.getElementById("hud-opt-hint").textContent =
+        `Puntaje óptimo N-W: ${state.optimalSolution.score > 0 ? "+" : ""}${state.optimalSolution.score} pts`;
+
+      document.getElementById("hud-matches").textContent = evalData.matches;
+      document.getElementById("hud-matches-pts").textContent =
+        `+${evalData.matches * SCORING.MATCH} pts`;
+
+      document.getElementById("hud-mismatches").textContent = evalData.mismatches;
+      document.getElementById("hud-mismatches-pts").textContent =
+        `${evalData.mismatches * SCORING.MISMATCH} pts`;
+
+      document.getElementById("hud-gaps").textContent = evalData.gaps;
+      document.getElementById("hud-gaps-pts").textContent =
+        `${evalData.gaps * SCORING.GAP} pts`;
+
+      document.getElementById("hud-moves").textContent = lvl.maxMoves
+        ? `${state.moves}/${lvl.maxMoves}`
+        : `${state.moves}`;
+
+      const movesCard = document.getElementById("hud-moves-card");
+      if (lvl.maxMoves && state.moves >= lvl.maxMoves - 2) {
+        movesCard.classList.add("danger");
+      } else {
+        movesCard.classList.remove("danger");
+      }
+
+      document.getElementById("btn-undo").disabled =
+        state.history.length === 0 || state.levelLocked;
+
+      // Construcción de filas: Referencia, Conectores, Paciente
+      let refRowHtml = `<div class="seq-row">
+        <div class="row-label">Referencia (WT)<span>${lvl.refSeq.length} pb · Patógeno</span></div>
+        <div class="cells-track">`;
+
+      let connRowHtml = `<div class="seq-row">
+        <div class="row-label">Evaluación<span>Match/Mismatch</span></div>
+        <div class="cells-track">`;
+
+      let patRowHtml = `<div class="seq-row">
+        <div class="row-label">Muestra Paciente<span>${lvl.patSeq.length} pb · Clínica</span></div>
+        <div class="cells-track">`;
+
+      let refBaseCounter = 0;
+      let patBaseCounter = 0;
+
+      evalData.columns.forEach((c) => {
+        // Botón +Gap antes de celda de referencia
+        if (lvl.allowGaps && c.refIdx >= 0 && c.refIdx <= state.refTokens.length) {
+          refRowHtml += `<button class="gap-insert-btn" onclick="insertGap('ref', ${c.refIdx})" title="Insertar gap en Referencia">+</button>`;
+        } else {
+          refRowHtml += `<span class="gap-insert-spacer"></span>`;
+        }
+
+        // Celda de Referencia
+        if (c.refChar) {
+          if (c.refChar === "-") {
+            refRowHtml += `<div class="base-cell base-gap removable" onclick="removeGap('ref', ${c.refIdx})" title="Clic para eliminar gap">-</div>`;
+          } else {
+            refBaseCounter++;
+            refRowHtml += `<div class="base-cell base-${c.refChar}"><span class="pos-idx">${refBaseCounter}</span>${c.refChar}</div>`;
+          }
+        } else {
+          refRowHtml += `<div class="base-cell base-empty">·</div>`;
+        }
+
+        // Espaciador y Conector Central
+        connRowHtml += `<span class="gap-insert-spacer"></span>`;
+        const connClass =
+          c.status === "match"
+            ? "conn-match"
+            : c.status === "mismatch"
+            ? "conn-mismatch"
+            : "conn-gap";
+        const scoreTag = c.deltaScore > 0 ? `+${c.deltaScore}` : `${c.deltaScore}`;
+        connRowHtml += `<div class="connector-cell ${connClass}">
+          <span>${c.symbol}</span>
+          <span class="conn-score">${scoreTag}</span>
+        </div>`;
+
+        // Botón +Gap antes de celda de paciente
+        if (lvl.allowGaps && c.patIdx >= 0 && c.patIdx <= state.patTokens.length) {
+          patRowHtml += `<button class="gap-insert-btn" onclick="insertGap('pat', ${c.patIdx})" title="Insertar gap en Muestra del Paciente">+</button>`;
+        } else {
+          patRowHtml += `<span class="gap-insert-spacer"></span>`;
+        }
+
+        // Celda de Paciente
+        if (c.patChar) {
+          if (c.patChar === "-") {
+            patRowHtml += `<div class="base-cell base-gap removable" onclick="removeGap('pat', ${c.patIdx})" title="Clic para eliminar gap">-</div>`;
+          } else {
+            patBaseCounter++;
+            patRowHtml += `<div class="base-cell base-${c.patChar}"><span class="pos-idx">${patBaseCounter}</span>${c.patChar}</div>`;
+          }
+        } else {
+          patRowHtml += `<div class="base-cell base-empty">·</div>`;
+        }
+      });
+
+      // Botón +Gap final al extremo 3'
+      if (lvl.allowGaps) {
+        refRowHtml += `<button class="gap-insert-btn" onclick="insertGap('ref', ${state.refTokens.length})" title="Insertar gap al final de Referencia">+</button>`;
+        patRowHtml += `<button class="gap-insert-btn" onclick="insertGap('pat', ${state.patTokens.length})" title="Insertar gap al final de Paciente">+</button>`;
+      }
+
+      refRowHtml += `</div></div>`;
+      connRowHtml += `</div></div>`;
+      patRowHtml += `</div></div>`;
+
+      matrix.innerHTML = refRowHtml + connRowHtml + patRowHtml;
+    }
+
+    /**
+     * Valida el alineamiento del estudiante y abre el informe pedagógico
+     */
+    function validateAlignment(forcedByTimeout = false) {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+
+      const lvl = LEVELS[state.currentLevelIdx];
+      const evalData = evaluateCurrentAlignment();
+      const optScore = state.optimalSolution.score;
+
+      // Marcar nivel como completado
+      state.completedLevels[state.currentLevelIdx] = true;
+      if (
+        state.bestScores[state.currentLevelIdx] === null ||
+        evalData.totalScore > state.bestScores[state.currentLevelIdx]
+      ) {
+        state.bestScores[state.currentLevelIdx] = evalData.totalScore;
+      }
+
+      document
+        .getElementById(`nav-lvl-${state.currentLevelIdx}`)
+        .classList.add("completed");
+
+      // Determinar estado diagnóstico
+      const badgeEl = document.getElementById("modal-status-badge");
+      badgeEl.className = "status-badge";
+
+      const diff = optScore - evalData.totalScore;
+      let efficiencyPct = 100;
+      if (optScore > 0) {
+        efficiencyPct = Math.max(
+          0,
+          Math.min(100, Math.round((evalData.totalScore / optScore) * 100))
+        );
+      }
+
+      if (diff <= 0) {
+        badgeEl.classList.add("status-optimal");
+        badgeEl.textContent = "Alineamiento Óptimo (100% Concordancia N-W)";
+      } else if (diff <= 3) {
+        badgeEl.classList.add("status-acceptable");
+        badgeEl.textContent = "Alineamiento Clínicamente Aceptable";
+      } else {
+        badgeEl.classList.add("status-suboptimal");
+        badgeEl.textContent = forcedByTimeout
+          ? "Tiempo Agotado · Alineamiento Subóptimo"
+          : "Alineamiento Subóptimo · Revisar Gaps/Marco";
+      }
+
+      document.getElementById("modal-subtitle").textContent =
+        `${lvl.title} · Movimientos empleados: ${state.moves}${lvl.maxMoves ? "/" + lvl.maxMoves : ""}`;
+
+      document.getElementById("res-user-score").textContent =
+        evalData.totalScore > 0 ? `+${evalData.totalScore}` : `${evalData.totalScore}`;
+      document.getElementById("res-opt-score").textContent =
+        optScore > 0 ? `+${optScore}` : `${optScore}`;
+      document.getElementById("res-efficiency").textContent = `${efficiencyPct}%`;
+
+      // Tabla de resumen de aciertos
+      const tbody = document.getElementById("summary-tbody");
+      tbody.innerHTML = `
+        <tr>
+          <td><strong style="color: var(--nt-a-color);">Matches exactos (|)</strong> — Identidad de nucleótido</td>
+          <td class="num">${evalData.matches}</td>
+          <td class="num">+2</td>
+          <td class="num" style="color: var(--nt-a-color);">+${evalData.matches * 2}</td>
+        </tr>
+        <tr>
+          <td><strong style="color: var(--nt-t-color);">Mismatches (×)</strong> — Sustituciones / SNPs</td>
+          <td class="num">${evalData.mismatches}</td>
+          <td class="num">-1</td>
+          <td class="num" style="color: var(--nt-t-color);">${evalData.mismatches * -1}</td>
+        </tr>
+        <tr>
+          <td><strong style="color: var(--nt-gap-color);">Gaps / Indels (·)</strong> — Inserciones, deleciones o extremos</td>
+          <td class="num">${evalData.gaps}</td>
+          <td class="num">-2</td>
+          <td class="num" style="color: var(--nt-gap-color);">${evalData.gaps * -2}</td>
+        </tr>
+        <tr class="total-row">
+          <td colspan="3">Puntaje Total de Alineamiento Global</td>
+          <td class="num">${evalData.totalScore > 0 ? "+" : ""}${evalData.totalScore} pts</td>
+        </tr>
+      `;
+
+      // Construir vista textual alineada de Needleman-Wunsch
+      const optRef = state.optimalSolution.alignedRef;
+      const optPat = state.optimalSolution.alignedPat;
+      let optMid = "";
+      for (let k = 0; k < optRef.length; k++) {
+        if (optRef[k] === "-" || optPat[k] === "-") optMid += "·";
+        else if (optRef[k] === optPat[k]) optMid += "|";
+        else optMid += "×";
+      }
+
+      document.getElementById("opt-align-display").textContent =
+        `Ref (WT):  ${optRef}\n` +
+        `           ${optMid}\n` +
+        `Paciente:  ${optPat}`;
+
+      state.showOptimalInModal = true;
+      document.getElementById("optimal-viewer").style.display = "block";
+      document.getElementById("btn-toggle-opt").textContent = "Ocultar Alineación Óptima";
+
+      // Retroalimentación pedagógica sobre Sensibilidad y Especificidad
+      const analysisEl = document.getElementById("clinical-analysis");
+      const allDone = state.completedLevels.every(Boolean);
+
+      let completionSummaryHtml = "";
+      if (allDone && state.currentLevelIdx === LEVELS.length - 1) {
+        const totalUser = state.bestScores.reduce((acc, v) => acc + (v || 0), 0);
+        const totalOpt = LEVELS.reduce(
+          (acc, l) => acc + computeNeedlemanWunsch(l.refSeq, l.patSeq).score,
+          0
+        );
+        completionSummaryHtml = `
+          <div style="margin-top: 0.85rem; padding-top: 0.85rem; border-top: 1px solid rgba(16,185,129,0.35);">
+            <strong style="color: #67e8f9; display: block; margin-bottom: 0.25rem;">
+              🎓 ¡Rotación de Bioinformática Clínica Completada!
+            </strong>
+            <p>
+              Has completado los 3 casos diagnósticos (<em>M. tuberculosis rpoB</em>, <em>S. aureus mecA</em> y <em>K. pneumoniae blaKPC</em>) con un puntaje acumulado de <strong>${totalUser} / ${totalOpt} pts</strong>.
+            </p>
+          </div>
+        `;
+      }
+
+      analysisEl.innerHTML = `
+        <h4>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+          </svg>
+          ${lvl.pedagogy.title}
+        </h4>
+        <p>${lvl.pedagogy.sensitivity}</p>
+        <p>${lvl.pedagogy.specificity}</p>
+        ${completionSummaryHtml}
+      `;
+
+      // Configurar botón de siguiente nivel
+      const nextBtn = document.getElementById("btn-next-level");
+      if (state.currentLevelIdx < LEVELS.length - 1) {
+        nextBtn.textContent = `Avanzar al Nivel ${state.currentLevelIdx + 2} ▶`;
+      } else {
+        nextBtn.textContent = "Volver al Nivel 1 ↻";
+      }
+
+      document.getElementById("result-modal").classList.add("open");
+    }
+
+    function toggleOptimalView() {
+      state.showOptimalInModal = !state.showOptimalInModal;
+      document.getElementById("optimal-viewer").style.display = state.showOptimalInModal
+        ? "block"
+        : "none";
+      document.getElementById("btn-toggle-opt").textContent = state.showOptimalInModal
+        ? "Ocultar Alineación Óptima"
+        : "Ver Alineación Óptima";
+    }
+
+    function closeModal() {
+      document.getElementById("result-modal").classList.remove("open");
+    }
+
+    function retryFromModal() {
+      closeModal();
+      resetCurrentLevel();
+    }
+
+    function nextLevelFromModal() {
+      closeModal();
+      const nextIdx = (state.currentLevelIdx + 1) % LEVELS.length;
+      selectLevel(nextIdx);
+    }
+
+    /**
+     * Notificaciones flotantes accesibles (reemplazo seguro de alert)
+     */
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2800);
+    }
+
+    // Soporte de teclado (Flechas izquierda/derecha y Ctrl+Z)
+    document.addEventListener("keydown", (e) => {
+      if (document.getElementById("result-modal").classList.contains("open")) {
+        if (e.key === "Escape") closeModal();
+        return;
+      }
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        shiftPatient(-1);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        shiftPatient(1);
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
+        e.preventDefault();
+        undoMove();
+      }
+    });
+
+    // Arranque inicial al cargar la página
+    window.addEventListener("DOMContentLoaded", () => {
+      selectLevel(0);
+    });
+  </script>
+</body>
+</html>

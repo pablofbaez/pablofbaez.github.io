@@ -1,0 +1,14 @@
+---
+title: "Tools"
+description: "Web tools for teaching and research in health data science."
+listing:
+  id: tools
+  contents: data/tools.yml
+  template: assets/tools.ejs
+  sort: false
+---
+
+Small web tools I have built for my courses and research projects. Each one opens in its own page and works directly in the browser, with nothing to install. Their interface is in Spanish.
+
+::: {#tools}
+:::
