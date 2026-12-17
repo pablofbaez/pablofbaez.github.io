@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Desidentificador de registros clínicos · FCPIIDU</title>
+<title>Desidentificador de hojas de seguimiento clínico · FCPIIDU</title>
 <style>
 :root{
   --bg:#f6f7f9; --card:#fff; --ink:#1c2430; --muted:#5d6b7a; --line:#dfe3e8; --accent:#0e5c8a; --accent-soft:#e6f0f7;
@@ -121,7 +121,7 @@ footer{font-size:.75rem;color:var(--muted);text-align:center;padding:20px}
 <body>
 <header>
   <div>
-    <h1>Desidentificador de registros clínicos</h1>
+    <h1>Desidentificador de hojas de seguimiento clínico</h1>
     <div class="sub">FCPIIDU 2026 · Concordancia LLM–evaluación docente · Apoyo al coordinador</div>
   </div>
   <div class="local" title="Esta página no realiza conexiones de red: la política de seguridad del archivo bloquea cualquier envío de datos."><span class="dot"></span>Procesamiento local · sin conexión a internet</div>
@@ -1505,7 +1505,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   function report() {
     const st = A.stats(S);
     return {
-      herramienta: 'Desidentificador de registros clínicos (FCPIIDU)', version: A.VERSION, fecha_procesamiento: new Date().toISOString(),
+      herramienta: 'Desidentificador de hojas de seguimiento clínico (FCPIIDU)', version: A.VERSION, fecha_procesamiento: new Date().toISOString(),
       modo_codigos: S.secret ? 'derivados de clave secreta (HMAC-SHA256); la clave no se registra' : 'aleatorios de sesión (HMAC-SHA256 con sal aleatoria no almacenada)',
       codigo_docente_en_texto: !!S.opts.codesInText,
       listas_referencia: { estudiantes: S.roster.list.filter(e => e.role === 'E').length, docentes: S.roster.list.filter(e => e.role === 'D').length },
