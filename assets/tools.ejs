@@ -15,6 +15,7 @@ const t = (item, k) => {
       <span class="tool-context"><%= t(item, "context") %></span>
       <h3 class="tool-title"><%= t(item, "title") %></h3>
       <p><%= t(item, "desc") %></p>
+      <% if (t(item, "credit")) { %><p class="tool-note"><i class="bi bi-stars"></i> <%= t(item, "credit") %></p><% } %>
       <% if (t(item, "note")) { %><p class="tool-note"><i class="bi bi-shield-lock"></i> <%= t(item, "note") %></p><% } %>
       <a class="btn btn-outline-primary btn-sm" href="<%= item.url %>" target="_blank" rel="noopener"><span class="only-en">Open tool</span><span class="only-es">Abrir herramienta</span> <i class="bi bi-box-arrow-up-right"></i></a>
     </div>

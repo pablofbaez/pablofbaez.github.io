@@ -1,9 +1,12 @@
 # Web tools in tools/ (standalone HTML pages). `image` is a screenshot in assets/img/tools/.
+# Optional: `credit` (how it was built) and `note` (e.g. privacy), both shown in small print.
 - title: "BioAlign Lab"
   url: /tools/bioalign.html
   image: /assets/img/tools/bioalign.jpg
-  context_en: "Teaching · Medical Technology"
-  context_es: "Docencia · Tecnología Médica"
+  context_en: "Teaching · Bioinformatics, Medical Technology"
+  context_es: "Docencia · Bioinformática, Tecnología Médica"
+  credit_en: "Built with Google Gemini."
+  credit_es: "Desarrollado con Google Gemini."
   desc_en: "An interactive game to learn pairwise sequence alignment through three molecular-diagnosis cases: a rifampicin-resistance SNP in <em>rpoB</em> (<em>M. tuberculosis</em>), an indel in <em>mecA</em> (MRSA) and a divergent <em>blaKPC</em> variant in an ICU outbreak. Students shift sequences and insert gaps, follow their score live and compare it with the optimal Needleman–Wunsch alignment."
   desc_es: "Juego interactivo para aprender alineamiento de secuencias a partir de tres casos de diagnóstico molecular: un SNP de resistencia a rifampicina en <em>rpoB</em> (<em>M. tuberculosis</em>), un indel en <em>mecA</em> (SARM) y una variante divergente de <em>blaKPC</em> en un brote en UCI. Los estudiantes desplazan secuencias e insertan gaps, ven su puntaje en vivo y lo comparan con el alineamiento óptimo de Needleman–Wunsch."
 - title_en: "Clinical record de-identifier"
