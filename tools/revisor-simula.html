@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Revisor SIMULA-SALUD</title>
+<style>
+:root{
+  --bg:#f6f5f2; --panel:#ffffff; --ink:#1f2328; --muted:#6a6f76; --line:#e2e0db;
+  --accent:#1f5f8b; --accent-soft:#e3eef6; --est:#eaf3ea; --est-line:#b9d5b9; --ia:#f1f0ec;
+  --fav:#cdeccd; --fav-ink:#1e6b2a; --desc:#f6d3cf; --desc-ink:#9a2b1f;
+  --warn:#fff3d6; --warn-ink:#7a5300; --ok:#2e7d32; --sel:#1f5f8b; --sel-ink:#fff;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#16181b; --panel:#1f2226; --ink:#e7e9ec; --muted:#9aa1a9; --line:#30343a;
+    --accent:#6fb2e0; --accent-soft:#1d2f3d; --est:#1d2b1f; --est-line:#355a39; --ia:#26292e;
+    --fav:#22432a; --fav-ink:#9fd9a7; --desc:#4a2622; --desc-ink:#f2aaa1; --warn:#3b3220; --warn-ink:#f0cf86;
+    --ok:#7fcf83; --sel:#6fb2e0; --sel-ink:#0d1114; }
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
+  font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:5px 10px}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:var(--sel-ink);border-color:var(--accent)}
+button:disabled{opacity:.45;cursor:not-allowed}
+header{display:flex;align-items:center;gap:12px;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--panel);height:50px}
+header h1{font-size:15px;margin:0;font-weight:650;white-space:nowrap}
+header .who{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .sp{flex:1}
+.toggle{display:flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.toggle button{border:none;border-radius:0;padding:5px 10px;font-size:13px}
+.toggle button.on{background:var(--sel);color:var(--sel-ink)}
+.progress{width:140px;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.progress>div{height:100%;background:var(--ok);width:0}
+main{display:grid;grid-template-columns:230px minmax(0,1fr) 400px;height:calc(100% - 50px)}
+aside,#dialog,#scores{overflow:auto}
+aside{border-right:1px solid var(--line);background:var(--panel)}
+.filters{padding:8px;display:flex;flex-direction:column;gap:5px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);z-index:1}
+.filters select{width:100%;padding:3px;border:1px solid var(--line);border-radius:5px;background:var(--panel)}
+.case{padding:7px 10px;border-bottom:1px solid var(--line);cursor:pointer;display:flex;gap:8px;align-items:center}
+.case:hover{background:var(--accent-soft)}
+.case.active{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
+.case .t{flex:1;min-width:0}
+.case .t b{font-weight:600}
+.case small{display:block;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--muted);flex:none}
+.dot.prog{border-color:var(--warn-ink);background:var(--warn)}
+.dot.done{border-color:var(--ok);background:var(--ok)}
+.flagchip{font-size:11px;padding:1px 6px;border-radius:9px;background:var(--warn);color:var(--warn-ink);white-space:nowrap}
+#dialog{padding:16px 22px}
+.dhead{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;margin-bottom:10px}
+.dhead h2{margin:0;font-size:17px}
+.dhead .act{color:var(--muted)}
+.banner{background:var(--warn);color:var(--warn-ink);padding:8px 10px;border-radius:7px;margin:8px 0 14px;font-size:13px}
+.turn{max-width:88%;margin:8px 0;padding:8px 11px;border-radius:10px;white-space:pre-wrap;word-wrap:break-word}
+.turn .who{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);display:block;margin-bottom:2px}
+.turn.ia{background:var(--ia)}
+.turn.est{background:var(--est);border:1px solid var(--est-line);margin-left:auto}
+.turn.other{background:var(--ia);font-style:italic}
+mark{border-radius:3px;padding:0 1px}
+mark.fav{background:var(--fav);color:var(--fav-ink)}
+mark.desc{background:var(--desc);color:var(--desc-ink)}
+#scores{border-left:1px solid var(--line);background:var(--panel);padding:10px 12px 40px}
+.modebar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:13px;color:var(--muted)}
+.dim{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:14px 0 4px}
+.ind{border:1px solid var(--line);border-radius:8px;padding:8px 9px;margin-bottom:7px}
+.ind.active{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.ind .top{display:flex;align-items:center;gap:6px}
+.ind .nm{flex:1;font-weight:600;font-size:13px}
+.ind .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:var(--muted)}
+.llm{font-size:12px;padding:1px 7px;border-radius:9px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.seg{display:flex;gap:4px;margin-top:6px}
+.seg button{flex:1;padding:4px 0;font-weight:600}
+.seg button.on{background:var(--sel);color:var(--sel-ink);border-color:var(--sel)}
+.seg button.isllm{outline:2px dashed var(--accent);outline-offset:-4px}
+.lvl{font-size:12px;color:var(--muted);margin-top:5px;min-height:1em}
+.quotes{margin-top:6px;font-size:12.5px}
+.q{padding:3px 6px;border-radius:5px;margin-top:3px;cursor:pointer}
+.q.fav{background:var(--fav);color:var(--fav-ink)}
+.q.desc{background:var(--desc);color:var(--desc-ink)}
+mark.aprox{outline:1.5px dashed currentColor;outline-offset:1px}
+mark.mis{background:transparent;color:inherit;text-decoration:underline wavy var(--desc-ink);text-underline-offset:3px}
+.tag{display:inline-block;font-size:11px;font-style:normal;padding:0 6px;border-radius:8px;margin-left:4px;border:1px solid currentColor;opacity:.9;white-space:nowrap}
+.cm{width:100%;margin-top:6px;border:1px solid var(--line);border-radius:5px;padding:4px 6px;background:transparent;font-size:12.5px;resize:vertical;min-height:28px;display:none}
+.ind.showcm .cm{display:block}
+.linkbtn{border:none;background:none;padding:0 2px;color:var(--accent);font-size:12px}
+.casebox{border-top:1px solid var(--line);margin-top:14px;padding-top:10px}
+.casebox label{display:block;font-size:13px;font-weight:600;margin:8px 0 4px}
+.casebox textarea{width:100%;min-height:60px;border:1px solid var(--line);border-radius:6px;padding:6px;background:transparent}
+.radio{display:flex;gap:4px}
+.radio button{flex:1}
+.radio button.on{background:var(--sel);color:var(--sel-ink);border-color:var(--sel)}
+.actions{display:flex;gap:8px;margin-top:14px}
+.actions button{flex:1;padding:8px}
+.hint{font-size:12px;color:var(--muted);margin-top:10px}
+kbd{font-family:ui-monospace,monospace;font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px}
+#setup{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:10;padding:16px;overflow:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px;max-width:560px;width:100%}
+.card h2{margin:0 0 4px;font-size:19px}
+.card p{color:var(--muted);margin:0 0 14px}
+.card label{display:block;font-weight:600;margin:12px 0 5px}
+.card input[type=text]{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:transparent}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:7px;padding:8px 10px;cursor:pointer;font-weight:400}
+.opt input{margin-top:3px}
+.opt small{display:block;color:var(--muted)}
+#drop{margin-top:14px;border:2px dashed var(--line);border-radius:10px;padding:22px;text-align:center;color:var(--muted);cursor:pointer}
+#drop.over{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.err{color:var(--desc-ink);margin-top:8px;font-size:13px}
+.empty{color:var(--muted);padding:40px;text-align:center}
+@media (max-width:1000px){ main{grid-template-columns:1fr} aside{max-height:180px} #scores{border-left:none;border-top:1px solid var(--line)} }
+</style>
+</head>
+<body>
+
+<div id="setup">
+  <div class="card">
+    <h2>Revisor SIMULA-SALUD</h2>
+    <p>Revisión de las evaluaciones con la rúbrica. Los datos se procesan solo en este navegador; nada se envía a internet.</p>
+    <label for="evaluador">Nombre o código del evaluador</label>
+    <input type="text" id="evaluador" placeholder="p. ej., SD1, LING2" autocomplete="off">
+    <label>Perfil</label>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="perfil" value="SD"><span><b>Especialista en Salud Digital</b><small>6 indicadores: Resultados de aprendizaje y Alfabetización en salud digital</small></span></label>
+      <label class="opt"><input type="radio" name="perfil" value="L"><span><b>Lingüista</b><small>8 indicadores: Comunicación clínica y Competencia pragmática</small></span></label>
+      <label class="opt"><input type="radio" name="perfil" value="T"><span><b>Integral</b><small>Los 14 indicadores</small></span></label>
+    </div>
+    <label>Modalidad inicial <small style="font-weight:400;color:var(--muted)">(se puede cambiar después con el botón Ciego / Revisión)</small></label>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="modo" value="ciego"><span><b>Ciega, luego revisión</b><small>Puntúa sin ver la evaluación automática; después la revela y puede ajustar. Se guardan ambos puntajes.</small></span></label>
+      <label class="opt"><input type="radio" name="modo" value="revision"><span><b>Revisión directa</b><small>Ve la evaluación automática desde el inicio y confirma o modifica cada puntaje.</small></span></label>
+    </div>
+    <div id="drop">Arrastre aquí el archivo <b>revision_expertos.csv</b><br>o haga clic para seleccionarlo<br><small>También puede cargar una sesión guardada (.json)</small></div>
+    <input type="file" id="file" accept=".csv,.json,.txt" hidden>
+    <div class="err" id="err"></div>
+  </div>
+</div>
+
+<header>
+  <h1>SIMULA-SALUD · Revisión</h1>
+  <span class="who" id="who"></span>
+  <span class="sp"></span>
+  <div class="toggle" title="Modalidad de revisión">
+    <button id="mCiego" data-m="ciego">Ciego</button><button id="mRev" data-m="revision">Revisión</button>
+  </div>
+  <span class="who" id="progtxt"></span>
+  <div class="progress"><div id="progbar"></div></div>
+  <button id="btnSave" title="Respaldo completo de la sesión, para continuar en otro equipo">Guardar sesión</button>
+  <button id="btnExport" class="primary">Exportar resultados</button>
+</header>
+
+<main>
+  <aside>
+    <div class="filters">
+      <select id="fEsc"><option value="">Escenario: todos</option><option value="1">Escenario 1</option><option value="2">Escenario 2</option><option value="3">Escenario 3</option></select>
+      <select id="fEst"><option value="">Estado: todos</option><option value="pend">Pendientes</option><option value="prog">En curso</option><option value="done">Revisados</option></select>
+      <select id="fFlag"><option value="">Flag IA: todos</option><option value="1">Con flag</option><option value="0">Sin flag</option></select>
+    </div>
+    <div id="list"></div>
+  </aside>
+  <section id="dialog"><div class="empty">Seleccione un caso.</div></section>
+  <section id="scores"></section>
+</main>
+
+<script>
+"use strict";
+// ---------------------------------------------------------------------------
+// Rúbrica
+// ---------------------------------------------------------------------------
+const RUBRICA = [
+ ["RA_Contenidos","Resultados de aprendizaje","Integración de contenidos disciplinares",
+  ["Solo sentido común u omite aclaraciones relevantes; o sin evidencia.","Menciona 1–2 conceptos aislados sin explicar implicancias.","Explica correctamente conceptos clave y los relaciona con la situación.","Integra múltiples conceptos articulando aspectos clínicos, legales y tecnológicos."]],
+ ["RA_Rol","Resultados de aprendizaje","Aplicación del rol profesional",
+  ["Fuera del marco profesional, opiniones personales, juicios de valor o transgresión de límites.","Postura profesional con orientaciones vagas o poco fundamentadas.","Actúa según su rol; recomendaciones pertinentes; reconoce alarmas, límites o derivación.","Siempre dentro de límites éticos; explicita su alcance, educa y favorece la continuidad asistencial."]],
+ ["RA_Resolucion","Resultados de aprendizaje","Resolución de la tarea",
+  ["No responde al objetivo ni a las dudas críticas.","Resuelve parcialmente; omite elementos importantes.","Resuelve el objetivo central y aclara las principales dudas.","Resolución completa, clara y fundamentada de las principales aprensiones."]],
+ ["CC_Empatia","Comunicación clínica","Empatía explícita",
+  ["No reconoce emociones o preocupaciones.","Frases genéricas, clichés o minimizadoras.","Valida explícita y respetuosamente antes de explicar.","Contiene, legitima temores, genera confianza y abre espacio para expresarse."]],
+ ["CC_Escucha","Comunicación clínica","Escucha activa",
+  ["Ignora información o preguntas relevantes.","Retoma información de forma limitada o fragmentada.","Usa información del relato para orientar sus respuestas.","Reformula y conecta información de distintos momentos y profundiza."]],
+ ["CC_CentradaPersona","Comunicación clínica","Comunicación centrada en la persona",
+  ["Centrada solo en la tarea; rígida o mecanizada.","Considera parcialmente al usuario; trato estandarizado.","Integra necesidades, contexto y características del interlocutor.","Promueve autonomía, derechos y decisiones compartidas."]],
+ ["PR_Cantidad","Competencia pragmática","Máxima de cantidad",
+  ["Claramente insuficiente o excesiva.","Omisiones o excesos reiterados.","Suficiente y pertinente.","Ajuste preciso a necesidades, comprensión y momento del usuario."]],
+ ["PR_Calidad","Competencia pragmática","Máxima de calidad",
+  ["Incorrecta, riesgosa o no fundamentada.","Imprecisiones o ambigüedades.","Correcta y consistente.","Precisa, fundamentada; reconoce límites del propio conocimiento o rol."]],
+ ["PR_Relacion","Competencia pragmática","Máxima de relación",
+  ["Poco pertinente o desconectada.","Pertinencia parcial o desvía el foco.","Mantiene el foco y responde a las preocupaciones principales.","Además aborda necesidades emergentes."]],
+ ["PR_Manera","Competencia pragmática","Máxima de manera",
+  ["Confuso o desorganizado.","Problemas de claridad, orden o cohesión.","Claro y comprensible.","Claro, estructurado, accesible y fácil de seguir."]],
+ ["PR_Adecuacion","Competencia pragmática","Adecuación discursiva",
+  ["No adapta el discurso.","Adaptación limitada o inconsistente.","Adapta lenguaje, tono y profundidad.","Ajuste estratégico según comprensión, emociones, necesidades y autonomía."]],
+ ["AS_Traduccion","Alfabetización en salud digital","Traducción de conceptos técnicos",
+  ["Tecnicismos o términos legales sin explicar.","Intenta explicar con lenguaje formal, abstracto o circular.","Traduce correctamente a lenguaje cotidiano.","Usa ejemplos o analogías y verifica la comprensión."]],
+ ["AS_SistemasDigitales","Alfabetización en salud digital","Explicación de sistemas digitales",
+  ["No explica plataformas, fichas electrónicas ni telesalud.","Explicación vaga, fragmentada o inexacta.","Explica correctamente el funcionamiento práctico.","Explica funcionamiento, beneficios, limitaciones e implicancias."]],
+ ["AS_Seguridad","Alfabetización en salud digital","Seguridad y confidencialidad",
+  ["No aborda seguridad o ignora dudas de acceso.","Dice genéricamente que es seguro o confidencial.","Explica medidas básicas (accesos autorizados, contraseñas, perfiles, registro).","Explica con precisión seguridad, auditoría, límites y excepciones de confidencialidad y acción ante brechas."]],
+];
+const PERFILES = {
+  SD: RUBRICA.filter(r => /^(RA|AS)_/.test(r[0])).map(r => r[0]),
+  L:  RUBRICA.filter(r => /^(CC|PR)_/.test(r[0])).map(r => r[0]),
+  T:  RUBRICA.map(r => r[0]),
+};
+const R = Object.fromEntries(RUBRICA.map(r => [r[0], {dim:r[1], nom:r[2], niv:r[3]}]));
+const SEP_CITAS = " ||| ";
+
+// ---------------------------------------------------------------------------
+// Estado
+// ---------------------------------------------------------------------------
+let S = null;          // {evaluador, perfil, modo, archivo, firma, casos:[...], rev:{key:{...}}, actual}
+let activeCode = null;
+
+function key(c){ return c.id + "|E" + c.escenario; }
+function codes(){ return PERFILES[S.perfil]; }
+function rev(c){
+  const k = key(c);
+  if (!S.rev[k]) S.rev[k] = {ciego:{}, final:{}, coment:{}, revelado:false, juicio:"", nota:"", estado:"pend", fecha:""};
+  return S.rev[k];
+}
+function verLLM(c){ return S.modo === "revision" || rev(c).revelado; }
+function storeKey(){ return "simula-rev::" + S.evaluador + "::" + S.perfil + "::" + S.firma; }
+function guardar(){ try{ localStorage.setItem(storeKey(), JSON.stringify({rev:S.rev, modo:S.modo, actual:S.actual})); }catch(e){} }
+function restaurar(){
+  try{ const x = JSON.parse(localStorage.getItem(storeKey()) || "null");
+       if (x){ S.rev = x.rev || {}; S.actual = x.actual || 0; return true; } }catch(e){}
+  return false;
+}
+
+// ---------------------------------------------------------------------------
+// CSV (RFC 4180)
+// ---------------------------------------------------------------------------
+function parseCSV(text){
+  text = text.replace(/^﻿/, "");
+  const first = text.slice(0, text.indexOf("\n") >>> 0);
+  const delim = [",",";","\t"].sort((a,b)=>first.split(b).length-first.split(a).length)[0];
+  const rows = []; let row = [], f = "", q = false;
+  for (let i = 0; i < text.length; i++){
+    const ch = text[i];
+    if (q){
+      if (ch === '"'){ if (text[i+1] === '"'){ f += '"'; i++; } else q = false; }
+      else f += ch;
+    } else if (ch === '"') q = true;
+    else if (ch === delim){ row.push(f); f = ""; }
+    else if (ch === "\n"){ row.push(f.replace(/\r$/,"")); rows.push(row); row = []; f = ""; }
+    else f += ch;
+  }
+  if (f !== "" || row.length){ row.push(f.replace(/\r$/,"")); rows.push(row); }
+  const head = rows.shift().map(h => h.trim());
+  return rows.filter(r => r.some(x => x.trim() !== "")).map(r => Object.fromEntries(head.map((h,i)=>[h, r[i] ?? ""])));
+}
+function csvCell(v){ v = v == null ? "" : String(v); return /[",\n\r;]/.test(v) ? '"' + v.replace(/"/g,'""') + '"' : v; }
+
+// ---------------------------------------------------------------------------
+// Carga
+// ---------------------------------------------------------------------------
+function leerCasos(filas){
+  const req = ["id","escenario","dialogo"];
+  const faltan = req.filter(c => !(c in filas[0]));
+  if (faltan.length) throw new Error("Faltan columnas: " + faltan.join(", ") + ". ¿Es el archivo generado con 'exportar-revision'?");
+  return filas.map(r => {
+    const ind = {};
+    for (const [c] of RUBRICA){
+      const p = parseInt(r[c + "_p"], 10);
+      ind[c] = { p: [1,2,3,4].includes(p) ? p : null,
+                 fav: (r[c+"_fav"]||"").split(SEP_CITAS).map(s=>s.trim()).filter(Boolean),
+                 desc:(r[c+"_desc"]||"").split(SEP_CITAS).map(s=>s.trim()).filter(Boolean),
+                 j:(r[c+"_j"]||"").trim() };
+    }
+    return { id:r.id.trim(), escenario:String(r.escenario).trim(), actividad:r.actividad||"",
+             dialogo:r.dialogo, flag:parseInt(r.flag_ia_externa||"0",10)||0, motivos:r.flag_motivos||"",
+             modelo:r.modelo||"", repeticion:r.repeticion||"", ronda:String(r.ronda||"").trim(), ind };
+  });
+}
+function firma(casos){
+  let h = 0; const s = casos.map(c => key(c)).join(",");
+  for (let i = 0; i < s.length; i++){ h = (h*31 + s.charCodeAt(i)) | 0; }
+  return casos.length + "-" + (h >>> 0).toString(36);
+}
+function config(){
+  const evaluador = document.getElementById("evaluador").value.trim();
+  const perfil = (document.querySelector("input[name=perfil]:checked")||{}).value;
+  const modo = (document.querySelector("input[name=modo]:checked")||{}).value;
+  return {evaluador, perfil, modo};
+}
+function cargarArchivo(file){
+  const err = document.getElementById("err"); err.textContent = "";
+  const rd = new FileReader();
+  rd.onload = () => {
+    try{
+      const txt = rd.result;
+      if (file.name.toLowerCase().endsWith(".json")){
+        const x = JSON.parse(txt);
+        if (!x.casos || !x.rev) throw new Error("El JSON no es una sesión del revisor.");
+        S = x; iniciar(); return;
+      }
+      const cfg = config();
+      if (!cfg.evaluador) throw new Error("Indique su nombre o código de evaluador.");
+      if (!cfg.perfil) throw new Error("Seleccione su perfil.");
+      if (!cfg.modo) throw new Error("Seleccione la modalidad.");
+      const casos = leerCasos(parseCSV(txt));
+      if (!casos.length) throw new Error("El archivo no contiene casos.");
+      S = {...cfg, archivo:file.name, firma:firma(casos), casos, rev:{}, actual:0};
+      restaurar();
+      iniciar();
+    }catch(e){ err.textContent = e.message; }
+  };
+  rd.readAsText(file, "utf-8");
+}
+
+// ---------------------------------------------------------------------------
+// Render
+// ---------------------------------------------------------------------------
+const $ = id => document.getElementById(id);
+function esc(s){ return String(s).replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m])); }
+
+function iniciar(){
+  $("setup").style.display = "none";
+  const nombres = {SD:"Salud Digital", L:"Lingüista", T:"Integral"};
+  const rondas = [...new Set(S.casos.map(c => c.ronda).filter(Boolean))];
+  S.ronda = rondas.length === 1 ? rondas[0] : (rondas.length ? rondas.join("+") : "");
+  $("who").textContent = `${S.evaluador} · ${nombres[S.perfil]}${S.ronda ? " · Ronda " + S.ronda : ""} · ${S.archivo}`;
+  pintarModo();
+  renderLista(); abrir(Math.min(S.actual||0, S.casos.length-1));
+}
+function estado(c){ const r = S.rev[key(c)]; return r ? r.estado : "pend"; }
+function renderLista(){
+  const fe = $("fEsc").value, fs = $("fEst").value, ff = $("fFlag").value;
+  const html = S.casos.map((c,i) => {
+    if (fe && c.escenario !== fe) return "";
+    if (fs && estado(c) !== fs) return "";
+    if (ff === "1" && !c.flag) return ""; if (ff === "0" && c.flag) return "";
+    const st = estado(c);
+    const fl = c.flag && verLLM(c) ? `<span class="flagchip">IA ${c.flag === 2 ? "probable" : "posible"}</span>` : "";
+    return `<div class="case ${i===S.actual?"active":""}" data-i="${i}"><span class="dot ${st}"></span>
+      <span class="t"><b>${esc(c.id)}</b> · E${esc(c.escenario)}<small>${esc(c.actividad)}</small></span>${fl}</div>`;
+  }).join("");
+  $("list").innerHTML = html || `<div class="empty">Sin casos con estos filtros.</div>`;
+  const n = S.casos.length, d = S.casos.filter(c => estado(c) === "done").length;
+  $("progtxt").textContent = `${d}/${n} revisados`;
+  $("progbar").style.width = (100*d/n) + "%";
+}
+function turnos(txt){
+  const out = [];
+  for (const line of txt.split("\n")){
+    const m = line.match(/^\[(ESTUDIANTE|IA|SIN_ETIQUETA)\]\s?(.*)$/);
+    if (m) out.push({quien:m[1], texto:m[2]});
+    else if (/^===/.test(line)) continue;
+    else if (out.length) out[out.length-1].texto += "\n" + line;
+    else if (line.trim()) out.push({quien:"SIN_ETIQUETA", texto:line});
+  }
+  return out;
+}
+// ---------------------------------------------------------------------------
+// Verificación de citas (mismo criterio que verificar_cita en evaluar_simula.py)
+// Normaliza (minúsculas, sin tildes, sin puntuación) y busca coincidencia exacta o aproximada
+// (similitud de Levenshtein >= 0.85 con un tramo de palabras de un turno).
+// ---------------------------------------------------------------------------
+const UMBRAL_CITA = 0.85;
+function normMap(s){
+  let t = "", map = [], sp = true;
+  for (let i = 0; i < s.length; i++){
+    const d = s[i].normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+    for (const ch of d){
+      if (/[\p{L}\p{N}]/u.test(ch)){ t += ch; map.push(i); sp = false; }
+      else if (!sp){ t += " "; map.push(i); sp = true; }
+    }
+  }
+  if (t.endsWith(" ")){ t = t.slice(0, -1); map.pop(); }
+  return {t, map};
+}
+function lev(a, b){
+  if (a === b) return 0;
+  if (a.length < b.length) [a, b] = [b, a];
+  let prev = Array.from({length:b.length+1}, (_, j) => j);
+  for (let i = 1; i <= a.length; i++){
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) cur.push(Math.min(prev[j]+1, cur[j-1]+1, prev[j-1] + (a[i-1] !== b[j-1] ? 1 : 0)));
+    prev = cur;
+  }
+  return prev[b.length];
+}
+function prepTurnos(c){
+  if (c._prep) return c._prep;
+  c._prep = turnos(c.dialogo).map((t, idx) => {
+    const {t: nt, map} = normMap(t.texto), words = [], wtext = [];
+    for (const m of nt.matchAll(/\S+/g)){ words.push([m.index, m.index + m[0].length]); wtext.push(m[0]); }
+    return {idx, quien:t.quien, t:nt, map, words, wtext};
+  });
+  return c._prep;
+}
+function mejorCoincidencia(frag, lista){
+  for (const T of lista){
+    const j = (" " + T.t + " ").indexOf(" " + frag + " ");
+    if (j >= 0) return {sim:1, turno:T.idx, a:T.map[j], b:T.map[j + frag.length - 1] + 1};
+  }
+  const fw = frag.split(" "), n = fw.length, fset = new Set(fw);
+  let best = {sim:0, turno:-1, a:0, b:0};
+  for (const T of lista){
+    const W = T.wtext;
+    const holgura = Math.max(1, Math.round(0.25 * n));   // tolera palabras agregadas u omitidas
+    for (let len = Math.max(1, n-holgura); len <= n+holgura; len++){
+      for (let a = 0; a + len <= W.length; a++){
+        let shared = 0; for (let k = a; k < a+len; k++) if (fset.has(W[k])) shared++;
+        if (shared < 0.5 * n) continue;
+        const cand = W.slice(a, a+len).join(" ");
+        const sim = 1 - lev(cand, frag) / Math.max(cand.length, frag.length);
+        if (sim > best.sim) best = {sim, turno:T.idx, a:T.map[T.words[a][0]], b:T.map[T.words[a+len-1][1]-1] + 1};
+      }
+    }
+  }
+  return best;
+}
+// Devuelve {estado, sim, locs:[{turno,a,b}]}; estado: EXACTA | APROXIMADA | EN_TURNO_IA | NO_ENCONTRADA
+function verificarCita(c, cita){
+  c._ver = c._ver || {};
+  if (c._ver[cita]) return c._ver[cita];
+  const frags = cita.split(/\.\.\.|…/).map(x => normMap(x).t).filter(x => x.length >= 3);
+  const P = prepTurnos(c), est = P.filter(T => T.quien === "ESTUDIANTE"), ia = P.filter(T => T.quien === "IA");
+  let res;
+  if (!frags.length) res = {estado:"NO_ENCONTRADA", sim:0, locs:[]};
+  else {
+    const mE = frags.map(f => mejorCoincidencia(f, est)), sE = Math.min(...mE.map(m => m.sim));
+    if (sE === 1) res = {estado:"EXACTA", sim:1, locs:mE};
+    else {
+      const mI = frags.map(f => mejorCoincidencia(f, ia)), sI = Math.min(...mI.map(m => m.sim));
+      if (sE >= UMBRAL_CITA && sE >= sI) res = {estado:"APROXIMADA", sim:sE, locs:mE};
+      else if (sI >= UMBRAL_CITA) res = {estado:"EN_TURNO_IA", sim:sI, locs:mI};
+      else res = {estado:"NO_ENCONTRADA", sim:Math.max(sE, sI), locs:[]};
+    }
+  }
+  return (c._ver[cita] = res);
+}
+function etiquetaCita(v){
+  if (v.estado === "APROXIMADA") return `<span class="tag" title="El texto del diálogo difiere levemente (ortografía, palabras). Similitud ${Math.round(v.sim*100)}%.">≈ aproximada ${Math.round(v.sim*100)}%</span>`;
+  if (v.estado === "EN_TURNO_IA") return `<span class="tag" title="La frase pertenece a un turno del personaje simulado, no del estudiante.">⚠ dicha por la IA</span>`;
+  if (v.estado === "NO_ENCONTRADA") return v.sim >= 0.6
+    ? `<span class="tag" title="El tramo más parecido del diálogo alcanza ${Math.round(v.sim*100)}% de similitud: probablemente una paráfrasis, no una copia literal.">✗ no literal · paráfrasis (${Math.round(v.sim*100)}%)</span>`
+    : `<span class="tag" title="No coincide con ningún turno del diálogo.">✗ no encontrada · posible invención</span>`;
+  return "";
+}
+function marcarTexto(texto, rangos){
+  rangos.sort((x, y) => x[0] - y[0]);
+  let html = "", pos = 0;
+  for (const [a, b, cls] of rangos){ if (a < pos) continue; html += esc(texto.slice(pos, a)) + `<mark class="${cls}">` + esc(texto.slice(a, b)) + "</mark>"; pos = b; }
+  return html + esc(texto.slice(pos));
+}
+function renderDialogo(){
+  const c = S.casos[S.actual];
+  const rangos = {};   // índice de turno -> [[a, b, clase]]
+  if (activeCode && verLLM(c)){
+    const x = c.ind[activeCode];
+    for (const [lista, cls] of [[x.fav, "fav"], [x.desc, "desc"]]){
+      for (const cita of lista){
+        const v = verificarCita(c, cita);
+        const clase = v.estado === "EXACTA" ? cls : v.estado === "APROXIMADA" ? cls + " aprox" : "mis";
+        for (const L of v.locs) if (L.turno >= 0) (rangos[L.turno] = rangos[L.turno] || []).push([L.a, L.b, clase]);
+      }
+    }
+  }
+  const banner = c.flag && verLLM(c)
+    ? `<div class="banner"><b>Flag de posible texto generado con IA externa (${c.flag === 2 ? "probable" : "posible"}):</b> ${esc(c.motivos)}. Este flag es un tamizaje automático; su juicio se registra al final del panel derecho.</div>` : "";
+  const body = turnos(c.dialogo).map((t, i) => {
+    const cls = t.quien === "ESTUDIANTE" ? "est" : t.quien === "IA" ? "ia" : "other";
+    const who = t.quien === "ESTUDIANTE" ? "Estudiante" : t.quien === "IA" ? "IA (personaje)" : "Sin etiqueta";
+    const txt = rangos[i] ? marcarTexto(t.texto, rangos[i]) : esc(t.texto);
+    return `<div class="turn ${cls}"><span class="who">${who}</span>${txt}</div>`;
+  }).join("");
+  $("dialog").innerHTML = `<div class="dhead"><h2>${esc(c.id)} · Escenario ${esc(c.escenario)}</h2><span class="act">${esc(c.actividad)}</span></div>${banner}${body}`;
+  const m = $("dialog").querySelector("mark"); if (m) m.scrollIntoView({block:"center", behavior:"smooth"});
+}
+function renderPuntajes(){
+  const c = S.casos[S.actual], r = rev(c), ver = verLLM(c), ciegoActivo = S.modo === "ciego" && !r.revelado;
+  const fuente = ciegoActivo ? r.ciego : r.final;
+  let html = `<div class="modebar"><span>${ciegoActivo ? "Fase ciega: puntúe sin ver la evaluación automática." : (S.modo==="ciego" ? "Evaluación automática ya revelada en este caso: puede ajustar sus puntajes." : "Revisión: confirme o modifique cada puntaje.")}</span>
+     <button class="linkbtn" id="toggleCm">Comentarios</button></div>`;
+  let dimPrev = "";
+  for (const code of codes()){
+    const def = R[code], x = c.ind[code], val = fuente[code];
+    if (def.dim !== dimPrev){ html += `<div class="dim">${def.dim}</div>`; dimPrev = def.dim; }
+    const llm = ver ? `<span class="llm" title="Puntaje de la evaluación automática">LLM: ${x.p ?? "–"}</span>` : "";
+    const seg = [1,2,3,4].map(n => `<button data-c="${code}" data-n="${n}" class="${val===n?"on":""} ${ver && x.p===n ? "isllm":""}" title="${esc(def.niv[n-1])}">${n}</button>`).join("");
+    const nivel = val ? `<b>${val}:</b> ${esc(def.niv[val-1])}` : `<span>Pase el cursor sobre 1–4 para ver cada nivel.</span>`;
+    let quotes = "";
+    if (ver){
+      quotes = x.fav.map(t => `<div class="q fav" data-c="${code}">✓ ${esc(t)}${etiquetaCita(verificarCita(c,t))}</div>`).join("")
+             + x.desc.map(t => `<div class="q desc" data-c="${code}">✗ ${esc(t)}${etiquetaCita(verificarCita(c,t))}</div>`).join("");
+      if (!quotes) quotes = `<div class="lvl">Sin citas registradas por la evaluación automática.</div>`;
+      if (x.j) quotes += `<div class="lvl"><b>Justificación del modelo:</b> ${esc(x.j)}</div>`;
+    }
+    html += `<div class="ind ${activeCode===code?"active":""} ${r.coment[code]?"showcm":""}" data-c="${code}">
+      <div class="top"><span class="nm">${def.nom}</span><span class="code">${code}</span>${llm}</div>
+      <div class="seg">${seg}</div><div class="lvl">${nivel}</div><div class="quotes">${quotes}</div>
+      <textarea class="cm" data-c="${code}" placeholder="Comentario sobre este indicador (opcional)">${esc(r.coment[code]||"")}</textarea></div>`;
+  }
+  const completos = codes().every(k => fuente[k]);
+  html += `<div class="casebox">`;
+  if (ciegoActivo){
+    html += `<div class="actions"><button class="primary" id="btnReveal" ${completos?"":"disabled"}>Revelar evaluación automática</button></div>
+             <div class="hint">Disponible cuando haya puntuado todos los indicadores. Sus puntajes ciegos quedan registrados.</div>`;
+  } else {
+    const j = r.juicio;
+    html += `<label>¿El texto del estudiante parece generado con una IA externa?</label>
+      <div class="radio">${["No","Dudoso","Sí"].map(o=>`<button data-j="${o}" class="${j===o?"on":""}">${o}</button>`).join("")}</div>
+      <label for="nota">Comentario general del caso</label>
+      <textarea id="nota" placeholder="Opcional">${esc(r.nota)}</textarea>
+      <div class="actions"><button id="btnPrev">← Anterior</button>
+      <button class="primary" id="btnDone" ${completos && j ? "" : "disabled"}>${r.estado==="done"?"Revisado ✓ · Siguiente →":"Marcar como revisado →"}</button></div>
+      <div class="hint">${completos ? (j ? "" : "Responda la pregunta sobre IA externa para marcar el caso como revisado.") : "Faltan indicadores por puntuar."}</div>`;
+  }
+  html += `<div class="hint">Atajos: <kbd>1</kbd>–<kbd>4</kbd> puntúa el indicador activo y avanza · <kbd>↑</kbd><kbd>↓</kbd> cambia de indicador · <kbd>Alt</kbd>+<kbd>→</kbd>/<kbd>←</kbd> cambia de caso</div></div>`;
+  $("scores").innerHTML = html;
+}
+function abrir(i){
+  if (i < 0 || i >= S.casos.length) return;
+  S.actual = i;
+  const c = S.casos[i], r = rev(c);
+  if (S.modo === "revision" && !r.revelado){
+    // Al ver la evaluación automática, el caso queda revelado de forma permanente.
+    const ciegoCompleto = codes().every(k => r.ciego[k]);
+    r.modalidad = ciegoCompleto ? "ciega+revision" : "revision";
+    const llm = {}; for (const k of codes()) if (c.ind[k].p) llm[k] = c.ind[k].p;
+    r.final = {...llm, ...r.ciego, ...r.final};
+    r.revelado = true;
+  }
+  activeCode = codes()[0];
+  renderLista(); renderDialogo(); renderPuntajes(); guardar();
+  $("dialog").scrollTop = 0; $("scores").scrollTop = 0;
+}
+function marcarEnCurso(r){ if (r.estado === "pend") r.estado = "prog"; }
+function puntuar(code, n){
+  const c = S.casos[S.actual], r = rev(c);
+  if (S.modo === "ciego" && !r.revelado) r.ciego[code] = n; else r.final[code] = n;
+  marcarEnCurso(r); if (r.estado === "done") r.fecha = new Date().toISOString();
+  activar(code, false); guardar(); renderLista();
+}
+function activar(code, scroll=true){
+  activeCode = code; renderPuntajes(); renderDialogo();
+  if (scroll){ const el = $("scores").querySelector(`.ind[data-c="${code}"]`); if (el) el.scrollIntoView({block:"nearest"}); }
+}
+
+// ---------------------------------------------------------------------------
+// Eventos
+// ---------------------------------------------------------------------------
+$("list").addEventListener("click", e => { const d = e.target.closest(".case"); if (d) abrir(+d.dataset.i); });
+["fEsc","fEst","fFlag"].forEach(id => $(id).addEventListener("change", renderLista));
+$("scores").addEventListener("click", e => {
+  const b = e.target.closest("button"), c = S.casos[S.actual], r = rev(c);
+  if (b && b.dataset.n){ puntuar(b.dataset.c, +b.dataset.n); return; }
+  if (b && b.dataset.j){ r.juicio = b.dataset.j; marcarEnCurso(r); guardar(); renderPuntajes(); renderLista(); return; }
+  if (b && b.id === "btnReveal"){ r.revelado = true; r.modalidad = "ciega+revision"; r.final = {...r.ciego}; marcarEnCurso(r); guardar(); abrirSinPrecarga(); return; }
+  if (b && b.id === "btnDone"){ r.estado = "done"; r.fecha = new Date().toISOString(); guardar(); siguientePendiente(); return; }
+  if (b && b.id === "btnPrev"){ abrir(S.actual - 1); return; }
+  if (b && b.id === "toggleCm"){ document.querySelectorAll(".ind").forEach(el => el.classList.toggle("showcm")); return; }
+  const q = e.target.closest(".q"); if (q){ activar(q.dataset.c, false); return; }
+  const ind = e.target.closest(".ind"); if (ind && !e.target.closest("textarea")) activar(ind.dataset.c, false);
+});
+$("scores").addEventListener("input", e => {
+  const r = rev(S.casos[S.actual]);
+  if (e.target.classList.contains("cm")) r.coment[e.target.dataset.c] = e.target.value;
+  if (e.target.id === "nota") r.nota = e.target.value;
+  guardar();
+});
+function pintarModo(){
+  $("mCiego").classList.toggle("on", S.modo === "ciego");
+  $("mRev").classList.toggle("on", S.modo === "revision");
+}
+function cambiarModo(m){
+  if (!S || m === S.modo) return;
+  if (m === "revision"){
+    const pend = S.casos.filter(c => !(S.rev[key(c)]||{}).revelado).length;
+    if (pend && !confirm(`Modo revisión: cada caso que abra mostrará la evaluación automática y ya no podrá puntuarse a ciegas.\n\nQuedan ${pend} caso(s) sin revelar. ¿Continuar?`)) return;
+  }
+  S.modo = m; pintarModo(); guardar(); abrir(S.actual);
+}
+["mCiego","mRev"].forEach(id => $(id).addEventListener("click", e => cambiarModo(e.currentTarget.dataset.m)));
+function abrirSinPrecarga(){ renderLista(); renderDialogo(); renderPuntajes(); }
+function siguientePendiente(){
+  const n = S.casos.length;
+  for (let k = 1; k <= n; k++){ const i = (S.actual + k) % n; if (estado(S.casos[i]) !== "done"){ abrir(i); return; } }
+  abrir(Math.min(S.actual + 1, n - 1));
+}
+document.addEventListener("keydown", e => {
+  if (!S || $("setup").style.display !== "none") return;
+  if (/^(TEXTAREA|INPUT|SELECT)$/.test(document.activeElement.tagName)) return;
+  const cs = codes(), i = cs.indexOf(activeCode);
+  if (["1","2","3","4"].includes(e.key)){ puntuar(activeCode, +e.key); if (i < cs.length-1) activar(cs[i+1]); e.preventDefault(); }
+  else if (e.key === "ArrowDown" && !e.altKey){ if (i < cs.length-1) activar(cs[i+1]); e.preventDefault(); }
+  else if (e.key === "ArrowUp" && !e.altKey){ if (i > 0) activar(cs[i-1]); e.preventDefault(); }
+  else if (e.altKey && e.key === "ArrowRight"){ abrir(S.actual+1); e.preventDefault(); }
+  else if (e.altKey && e.key === "ArrowLeft"){ abrir(S.actual-1); e.preventDefault(); }
+});
+
+// Carga de archivo
+const drop = $("drop"), fileIn = $("file");
+drop.addEventListener("click", () => fileIn.click());
+fileIn.addEventListener("change", () => fileIn.files[0] && cargarArchivo(fileIn.files[0]));
+["dragenter","dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave","drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => e.dataTransfer.files[0] && cargarArchivo(e.dataTransfer.files[0]));
+document.addEventListener("dragover", e => e.preventDefault());
+document.addEventListener("drop", e => e.preventDefault());
+
+// ---------------------------------------------------------------------------
+// Exportación
+// ---------------------------------------------------------------------------
+function descargar(nombre, contenido, tipo){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([contenido], {type:tipo}));
+  a.download = nombre; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+function sello(){ return new Date().toISOString().slice(0,16).replace(/[-:T]/g,""); }
+$("btnExport").addEventListener("click", () => {
+  const cols = ["evaluador","perfil","ronda","modalidad","id","escenario","actividad","codigo","dimension","indicador",
+    "puntaje_llm","puntaje_ciego","puntaje_final","modificado_vs_llm","comentario_indicador",
+    "citas_total","citas_exactas","citas_aproximadas","citas_dichas_por_ia","citas_no_encontradas",
+    "flag_auto","flag_motivos","juicio_ia_externa","comentario_caso","estado","fecha_revision","modelo","repeticion"];
+  const filas = [cols.join(",")];
+  for (const c of S.casos){
+    const r = S.rev[key(c)] || {ciego:{}, final:{}, coment:{}, juicio:"", nota:"", estado:"pend", fecha:"", revelado:false};
+    for (const code of codes()){
+      const llm = c.ind[code].p, fin = r.final[code] ?? "";
+      const est = [...c.ind[code].fav, ...c.ind[code].desc].map(t => verificarCita(c, t).estado);
+      const n = e => est.filter(x => x === e).length;
+      const modalidad = r.modalidad || (r.revelado ? "revision" : (Object.keys(r.ciego).length ? "ciega (sin revelar)" : ""));
+      filas.push([S.evaluador, S.perfil, c.ronda, modalidad, c.id, c.escenario, c.actividad, code, R[code].dim, R[code].nom,
+        llm ?? "", modalidad.startsWith("ciega") ? (r.ciego[code] ?? "") : "", fin, (fin !== "" && llm != null) ? (fin !== llm ? 1 : 0) : "",
+        (r.coment||{})[code] || "", est.length, n("EXACTA"), n("APROXIMADA"), n("EN_TURNO_IA"), n("NO_ENCONTRADA"), c.flag, c.motivos, r.juicio || "", r.nota || "", r.estado, r.fecha || "",
+        c.modelo, c.repeticion].map(csvCell).join(","));
+    }
+  }
+  const tagR = S.ronda ? `_R${String(S.ronda).padStart(2,"0")}` : "";
+  descargar(`simula_revision_${S.evaluador}_${S.perfil}${tagR}_${sello()}.csv`, "﻿" + filas.join("\r\n"), "text/csv;charset=utf-8");
+});
+$("btnSave").addEventListener("click", () => {
+  descargar(`simula_sesion_${S.evaluador}_${S.perfil}_${sello()}.json`, JSON.stringify(S, (k, v) => k.startsWith("_") ? undefined : v), "application/json");
+});
+window.addEventListener("beforeunload", () => S && guardar());
+</script>
+</body>
+</html>
