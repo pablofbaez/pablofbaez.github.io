@@ -137,7 +137,7 @@ kbd{font-family:ui-monospace,monospace;font-size:11px;border:1px solid var(--lin
     <div id="drop">Arrastre aquí el archivo <b>revision_expertos.csv</b><br>o haga clic para seleccionarlo<br><small>También puede cargar una sesión guardada (.json)</small></div>
     <input type="file" id="file" accept=".csv,.json,.txt" hidden>
     <p style="margin:12px 0 0"><button class="primary" id="btnDemo" type="button">Probar con datos de ejemplo</button></p>
-    <p><small style="color:var(--muted)">Carga siete diálogos sintéticos con una evaluación automática simulada. Si no completa los campos, entra como evaluador «DEMO» con los 14 indicadores en revisión directa. También puede <a href="revision_expertos_MEUS_demo.csv" download>descargar el CSV de ejemplo</a>.</small></p>
+    <p><small style="color:var(--muted)">Carga siete diálogos sintéticos con una evaluación automática simulada. Se abre en modalidad ciega; si no completa los demás campos, entra como evaluador «DEMO» con los 14 indicadores. También puede <a href="revision_expertos_MEUS_demo.csv" download>descargar el CSV de ejemplo</a>.</small></p>
     <div class="err" id="err"></div>
   </div>
 </div>
@@ -605,7 +605,7 @@ const DEMO_CSV = "aWQsZXNjZW5hcmlvLGFjdGl2aWRhZCxkaWFsb2dvLG1vZGVsbyxyZXBldGljaW
 $("btnDemo").addEventListener("click", () => {
   if (!document.getElementById("evaluador").value.trim()) document.getElementById("evaluador").value = "DEMO";
   if (!document.querySelector('input[name="perfil"]:checked')) document.querySelector('input[name="perfil"][value="T"]').checked = true;
-  if (!document.querySelector('input[name="modo"]:checked')) document.querySelector('input[name="modo"][value="revision"]').checked = true;
+  document.querySelector('input[name="modo"][value="ciego"]').checked = true;
   const bin = atob(DEMO_CSV), u8 = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
   cargarArchivo(new File([u8], "revision_expertos_MEUS_demo.csv"));
