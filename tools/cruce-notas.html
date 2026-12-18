@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Cruce de notas y alertas · Versión 2.0 · verificada</title>
+<title>Cruce de notas y alertas · Versión 1.0</title>
 <style>
 :root{--navy:#052A4A;--blue:#1E5BC6;--teal:#007F87;--red:#C0392B;--amber:#D68910;--green:#2E8B57;--ink:#25313d;--muted:#5f6b78;--line:#dfe5ec;--soft:#f4f6f9;--sky:#e3ecf8}
 *{box-sizing:border-box}
@@ -13,7 +13,7 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-s
 header{background:var(--navy);color:#fff;padding:18px 28px}
 header h1{margin:0;font-size:1.35rem}
 header p{margin:4px 0 0;opacity:.85;font-size:.92rem}
-.badge{display:inline-block;margin-left:10px;padding:2px 10px;border-radius:999px;font-size:.75rem;font-weight:600;vertical-align:middle;background:#2E8B57;color:#fff}
+.badge{display:inline-block;margin-left:10px;padding:2px 10px;border-radius:999px;font-size:.75rem;font-weight:600;vertical-align:middle;background:#B8954F;color:#fff}
 main{max-width:1200px;margin:0 auto;padding:20px 28px 48px}
 .notice{background:var(--sky);border-radius:10px;padding:12px 16px;font-size:.9rem;margin-bottom:18px}
 .notice b{color:var(--navy)}
@@ -54,11 +54,11 @@ footer{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);paddi
 </head>
 <body>
 <header>
-  <h1>Cruce de notas y alertas académicas <span class="badge">Versión 2.0 · verificada</span></h1>
+  <h1>Cruce de notas y alertas académicas <span class="badge">Versión 1.0</span></h1>
   <p>Cruza las notas de varias asignaturas, aplica criterios de alerta explícitos y muestra a quién contactar. Todo se procesa en este navegador.</p>
 </header>
 <main>
-<div class="notice"><b>Propósito y límites.</b> Herramienta de apoyo para la coordinación académica: identifica estudiantes que podrían necesitar apoyo según reglas definidas por la carrera. No toma decisiones: cada alerta debe revisarse antes de contactar a un estudiante. Los datos no salen de este computador: no hay conexión a servicios externos. <br><b>Versión 2.0:</b> corrige la normalización de códigos, el redondeo, la conversión de porcentajes y el tratamiento de NP detectados al verificar la versión 1.0, y advierte de los registros que no se pudieron cruzar.</div>
+<div class="notice"><b>Propósito y límites.</b> Herramienta de apoyo para la coordinación académica: identifica estudiantes que podrían necesitar apoyo según reglas definidas por la carrera. No toma decisiones: cada alerta debe revisarse antes de contactar a un estudiante. Los datos no salen de este computador: no hay conexión a servicios externos. </div>
 
 <section>
   <h2>1. Cargar las notas</h2>
@@ -102,12 +102,12 @@ footer{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);paddi
   <div class="wrap"><table class="data" id="tab"></table></div>
 </section>
 
-<footer>Datos sintéticos para fines docentes. Herramienta construida con IA generativa. Revise siempre los resultados con una muestra calculada a mano. Versión 2.0 · verificada.</footer>
+<footer>Datos sintéticos para fines docentes. Herramienta construida con IA generativa. Revise siempre los resultados con una muestra calculada a mano. Versión 1.0.</footer>
 </main>
 
 <script>
 // ===== CORE START =====
-const FAULTS = false;
+const FAULTS = true;
 const PASS = 4.0, EXIG = 0.60;
 // Ponderaciones conocidas por asignatura (en orden de columnas). Si no se reconoce, igual peso.
 const WEIGHTS = {"bioquimica":[0.30,0.30,0.40],"fisiologia":[0.35,0.35,0.30]};
