@@ -17,8 +17,8 @@
   context_es: "Investigación · FCPIIDU-2026-032, PRAXIA Lab"
   desc_en: "De-identifies the daily follow-up sheets of students in a clinical dentistry course (Excel observation sheets and attitudinal rubrics) before they are analysed for research. Names of students, instructors and patients, RUT, emails, phone and record numbers, and exact dates are replaced by consistent codes or role tags. The coordinator reviews each suggestion and downloads the de-identified files with a report."
   desc_es: "Desidentifica las hojas de seguimiento diario de los estudiantes en una asignatura clínica de Odontología (planillas Excel de observación y pautas actitudinales) antes de analizarlas en investigación. Los nombres de estudiantes, docentes y pacientes, RUT, correos, teléfonos, números de ficha y fechas exactas se reemplazan por códigos consistentes o etiquetas de rol. El coordinador revisa cada sugerencia y descarga los archivos desidentificados junto con un informe."
-  note_en: "Runs entirely in your browser: the page blocks all network connections, so no data leaves your computer."
-  note_es: "Funciona por completo en tu navegador: la página bloquea toda conexión de red, así que ningún dato sale de tu computador."
+  note_en: "Try it with the built-in example: a fictitious reference list and five fictitious texts (<a href=\"/tools/Lista_referencia_SINTETICO.xlsx\" download>list</a> · <a href=\"/tools/Textos_para_anonimizar_SINTETICO.xlsx\" download>texts</a>). Runs entirely in your browser: the page blocks all network connections, so no data leaves your computer."
+  note_es: "Puedes probarla con el ejemplo incluido: una lista de referencia y cinco textos ficticios (<a href=\"/tools/Lista_referencia_SINTETICO.xlsx\" download>lista</a> · <a href=\"/tools/Textos_para_anonimizar_SINTETICO.xlsx\" download>textos</a>). Funciona por completo en tu navegador: la página bloquea toda conexión de red, así que ningún dato sale de tu computador."
 - title_en: "SIMULA-Salud reviewer"
   title_es: "Revisor SIMULA-Salud"
   url: /tools/revisor-simula.html
@@ -27,8 +27,8 @@
   context_es: "Investigación · SIMULA-Salud, PRAXIA Lab"
   desc_en: "Lets experts manually review the SIMULA-Salud rubric scores that a language model assigned to students' dialogues with an AI-simulated character. It shows the dialogue next to the model's scores and quotes, checks whether each quote actually appears in the dialogue, and lets the reviewer score 14 indicators blind or in review mode, by profile (digital health or linguistics). Results are exported as CSV to measure agreement between AI and experts."
   desc_es: "Permite que expertos revisen manualmente los puntajes que un modelo de lenguaje asignó con la rúbrica SIMULA-Salud a los diálogos de estudiantes con un personaje simulado por IA. Muestra el diálogo junto a los puntajes y citas del modelo, verifica si cada cita aparece realmente en el diálogo y permite puntuar 14 indicadores a ciegas o en modo revisión, según el perfil del evaluador (salud digital o lingüística). Exporta los resultados en CSV para medir la concordancia entre IA y expertos."
-  note_en: "Runs entirely in your browser; progress is saved only on this computer. The screenshot shows an invented example."
-  note_es: "Funciona por completo en tu navegador; el avance se guarda solo en este computador. La captura muestra un ejemplo inventado."
+  note_en: "Try it with the built-in example: seven synthetic dialogues with a simulated automatic evaluation (<a href=\"/tools/revision_expertos_MEUS_demo.csv\" download>download the CSV</a>). Runs entirely in your browser; progress is saved only on this computer. The screenshot shows an invented example."
+  note_es: "Puedes probarla con el ejemplo incluido: siete diálogos sintéticos con una evaluación automática simulada (<a href=\"/tools/revision_expertos_MEUS_demo.csv\" download>descargar el CSV</a>). Funciona por completo en tu navegador; el avance se guarda solo en este computador. La captura muestra un ejemplo inventado."
 - title_en: "Grade cross-check and alerts"
   title_es: "Cruce de notas y alertas"
   url: /tools/cruce-notas.html
